@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://c5yhsba7qd4qj"]
+
+[ext_resource type="Script" uid="uid://csxubb8t4sxsr" path="res://core/player/player.gd" id="1_bq184"]
+[ext_resource type="Resource" uid="uid://dy1lr2g5p10y7" path="res://core/player/player_tuning.tres" id="2_h46vi"]
+[ext_resource type="Script" uid="uid://bxyi1qfd421ng" path="res://core/player/player_visual.gd" id="3_ll17t"]
+[ext_resource type="Script" uid="uid://cl56y4b8r8fwr" path="res://core/player/player_debug_draw.gd" id="4_qjudb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bq184"]
+size = Vector2(10, 24)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xttum"]
+
+[node name="Player" type="CharacterBody2D" unique_id=1667360342]
+collision_layer = 8
+collision_mask = 4
+floor_snap_length = 4.0
+script = ExtResource("1_bq184")
+tuning = ExtResource("2_h46vi")
+metadata/_custom_type_script = "uid://csxubb8t4sxsr"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=330248188]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_bq184")
+
+[node name="Visual" type="Node2D" parent="." unique_id=1823866557]
+script = ExtResource("3_ll17t")
+metadata/_custom_type_script = "uid://bxyi1qfd421ng"
+
+[node name="Hip" type="Marker2D" parent="." unique_id=1110593362]
+position = Vector2(0, -11)
+
+[node name="SurfaceCast" type="ShapeCast2D" parent="Hip" unique_id=884610974]
+enabled = false
+shape = SubResource("CircleShape2D_xttum")
+target_position = Vector2(16, 0)
+collision_mask = 4
+
+[node name="DebugDraw" type="Node2D" parent="." unique_id=1478003066]
+script = ExtResource("4_qjudb")

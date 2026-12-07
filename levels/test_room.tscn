@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bq7jvswldvk8d"]
+
+[ext_resource type="Script" uid="uid://dwdhnsk6osg17" path="res://levels/block.gd" id="1_ctiq7"]
+[ext_resource type="PackedScene" uid="uid://c5yhsba7qd4qj" path="res://core/player/player.tscn" id="2_x4mbn"]
+[ext_resource type="Script" uid="uid://dpqegnr2d3b1f" path="res://core/camera_rig.gd" id="3_hw6vf"]
+[ext_resource type="PackedScene" uid="uid://bgv1lb1s5kfic" path="res://core/ui/debug_overlay.tscn" id="4_hw6vf"]
+
+[node name="TestRoom" type="Node2D" unique_id=178112654]
+
+[node name="Geometry" type="Node2D" parent="." unique_id=1287397103]
+
+[node name="Floor" type="StaticBody2D" parent="Geometry" unique_id=1064048557]
+position = Vector2(-262, 253)
+script = ExtResource("1_ctiq7")
+size = Vector2(1000, 16)
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Player" parent="." unique_id=1667360342 instance=ExtResource("2_x4mbn")]
+position = Vector2(240, 223)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=158436201]
+script = ExtResource("3_hw6vf")
+target_path = NodePath("../Player")
+
+[node name="DebugOverlay" parent="." unique_id=249002312 instance=ExtResource("4_hw6vf")]
