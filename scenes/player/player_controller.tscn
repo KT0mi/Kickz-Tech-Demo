@@ -1,7 +1,15 @@
 [gd_scene format=3 uid="uid://5q68nofg8ugr"]
 
-[ext_resource type="Script" uid="uid://csxubb8t4sxsr" path="res://core/player_controller.gd" id="1_4q5nu"]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_iivv4"]
 
-[node name="PlayerController" type="Node" unique_id=716327523]
-script = ExtResource("1_4q5nu")
-metadata/_custom_type_script = "uid://csxubb8t4sxsr"
+[node name="PlayerController" type="CharacterBody2D" unique_id=682374024]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=58095004]
+offset_left = -10.0
+offset_top = -15.0
+offset_right = 10.0
+offset_bottom = 15.0
+color = Color(0.49019608, 0.50980395, 0.47843137, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=648863998]
+shape = SubResource("CapsuleShape2D_iivv4")
