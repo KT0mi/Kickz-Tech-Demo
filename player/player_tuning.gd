@@ -1,0 +1,86 @@
+class_name PlayerTuning
+extends Resource
+## Every number that affects how the player feels lives here.
+##
+## Values are in pixels and seconds at the 480x270 internal resolution,
+## and kick timings are in physics frames (60 per second).
+## Edit player_tuning.tres in the inspector, or tweak it while the game runs
+## through the Remote scene tree (Player > tuning).
+
+@export_group("Run")
+## Top horizontal speed from input alone (px/s).
+@export var run_speed: float = 140.0
+## How fast you reach run_speed on the ground (px/s²).
+@export var ground_accel: float = 1200.0
+## How fast you stop on the ground with no input (px/s²).
+@export var ground_decel: float = 1600.0
+## Used instead of ground_accel when input points against your velocity.
+## Makes direction changes snappy.
+@export var turn_accel: float = 2400.0
+
+@export_group("Air")
+@export var air_accel: float = 800.0
+## Low on purpose: in the air you keep your momentum when you let go.
+@export var air_decel: float = 300.0
+## Multiplier on air acceleration while the control lock (after a wall kick) is active.
+@export_range(0.0, 1.0) var locked_air_control: float = 0.2
+
+@export_group("Gravity")
+@export var gravity: float = 900.0
+## Extra gravity while falling. Makes jumps snappy instead of floaty.
+@export var fall_gravity_mult: float = 1.6
+## Near the top of a jump (|velocity.y| below this) gravity is reduced...
+@export var apex_threshold: float = 40.0
+## ...by this much. Gives a short "hang" so you can aim a kick mid-air.
+@export var apex_gravity_mult: float = 0.5
+## Gravity while still rising but the jump/kick button was released (short hop).
+@export var jump_cut_gravity_mult: float = 2.5
+@export var max_fall_speed: float = 420.0
+
+@export_group("Forgiveness")
+## You can still kick off the floor this long after walking off a ledge (s).
+@export var coyote_time: float = 0.1
+## A kick/jump pressed this long before it becomes possible still comes out (s).
+@export var input_buffer_time: float = 0.1
+## If your head clips a ceiling corner by up to this many pixels, you get nudged around it.
+@export var corner_correction_px: int = 4
+
+@export_group("Kick: frame data")
+## Physics frames before the kick can connect (wind-up).
+@export var kick_startup_frames: int = 2
+## Frames the kick can connect for. Hitting anything during this window counts.
+@export var kick_active_frames: int = 4
+## Recovery after a kick that connected (floor, wall, ceiling).
+@export var kick_recovery_frames_hit: int = 6
+## Recovery after a whiff. Longer, so missing costs you something.
+@export var kick_recovery_frames_whiff: int = 12
+## Gravity multiplier during startup + active frames of an AIR kick.
+## A slight hang that makes mid-air kicks feel deliberate.
+@export var air_kick_gravity_mult: float = 0.5
+
+@export_group("Kick: reach")
+## Distance from the hip the kick checks for surfaces (px). The cast shape adds its radius on top.
+@export var kick_reach: float = 16.0
+## On the ground / in coyote time, a kick counts as "at the floor" when aim.y is at least this.
+## 0.35 is about 20° below horizontal.
+@export_range(0.0, 1.0) var floor_kick_min_aim_y: float = 0.35
+
+@export_group("Kick: floor (jump)")
+## Upward speed of a floor kick. Jump height = speed² / (2 * gravity) → ~50 px.
+@export var floor_kick_speed: float = 300.0
+## Horizontal push when the floor kick is aimed diagonally (long jump).
+@export var floor_kick_horizontal: float = 160.0
+## Horizontal speed cap after a long jump.
+@export var floor_kick_max_x: float = 240.0
+
+@export_group("Kick: wall")
+## Authored launch: x = away from the wall, y = up.
+@export var wallkick_speed: Vector2 = Vector2(220.0, 260.0)
+## 0 = always the authored vector (reliable), 1 = pure "opposite of aim" (expressive).
+@export_range(0.0, 1.0) var wallkick_aim_influence: float = 0.4
+## Reduced air control right after a wall kick, so you don't steer straight back into the wall (s).
+@export var wallkick_control_lock: float = 0.12
+
+@export_group("Kick: ceiling")
+## Downward speed when kicking off a ceiling.
+@export var ceiling_kick_speed: float = 280.0

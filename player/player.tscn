@@ -1,0 +1,38 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://player/player.gd" id="1_player"]
+[ext_resource type="Resource" path="res://player/player_tuning.tres" id="2_tuning"]
+[ext_resource type="Script" path="res://player/player_visual.gd" id="3_visual"]
+[ext_resource type="Script" path="res://player/player_debug_draw.gd" id="4_debug"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(10, 24)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kick"]
+radius = 3.0
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+collision_layer = 4
+collision_mask = 3
+floor_snap_length = 4.0
+script = ExtResource("1_player")
+tuning = ExtResource("2_tuning")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("3_visual")
+
+[node name="Hip" type="Marker2D" parent="."]
+position = Vector2(0, -11)
+
+[node name="SurfaceCast" type="ShapeCast2D" parent="Hip"]
+enabled = false
+shape = SubResource("CircleShape2D_kick")
+target_position = Vector2(16, 0)
+collision_mask = 3
+
+[node name="DebugDraw" type="Node2D" parent="."]
+script = ExtResource("4_debug")

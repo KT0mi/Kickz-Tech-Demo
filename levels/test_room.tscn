@@ -1,0 +1,77 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://levels/block.gd" id="1_block"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://core/camera_rig.gd" id="3_camera"]
+[ext_resource type="PackedScene" path="res://ui/debug_overlay.tscn" id="4_overlay"]
+
+[node name="TestRoom" type="Node2D"]
+
+[node name="Geometry" type="Node2D" parent="."]
+
+[node name="Floor" type="StaticBody2D" parent="Geometry"]
+position = Vector2(0, 360)
+script = ExtResource("1_block")
+size = Vector2(1200, 40)
+
+[node name="Ceiling" type="StaticBody2D" parent="Geometry"]
+script = ExtResource("1_block")
+size = Vector2(1200, 16)
+
+[node name="WallLeft" type="StaticBody2D" parent="Geometry"]
+position = Vector2(0, 16)
+script = ExtResource("1_block")
+size = Vector2(16, 344)
+
+[node name="WallRight" type="StaticBody2D" parent="Geometry"]
+position = Vector2(1184, 16)
+script = ExtResource("1_block")
+size = Vector2(16, 344)
+
+[node name="Ledge" type="StaticBody2D" parent="Geometry"]
+position = Vector2(180, 324)
+script = ExtResource("1_block")
+size = Vector2(120, 36)
+
+[node name="LowCeiling" type="StaticBody2D" parent="Geometry"]
+position = Vector2(380, 290)
+script = ExtResource("1_block")
+size = Vector2(140, 16)
+
+[node name="ShaftLeft" type="StaticBody2D" parent="Geometry"]
+position = Vector2(620, 140)
+script = ExtResource("1_block")
+size = Vector2(24, 220)
+
+[node name="ShaftRight" type="StaticBody2D" parent="Geometry"]
+position = Vector2(700, 60)
+script = ExtResource("1_block")
+size = Vector2(24, 300)
+
+[node name="ShaftTopPlatform" type="StaticBody2D" parent="Geometry"]
+position = Vector2(520, 140)
+script = ExtResource("1_block")
+size = Vector2(100, 12)
+
+[node name="HighPlatform" type="StaticBody2D" parent="Geometry"]
+position = Vector2(1040, 200)
+script = ExtResource("1_block")
+size = Vector2(144, 12)
+
+[node name="FloatingPlatform" type="StaticBody2D" parent="Geometry"]
+position = Vector2(860, 270)
+script = ExtResource("1_block")
+size = Vector2(80, 12)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(80, 360)
+
+[node name="Camera" type="Camera2D" parent="."]
+limit_left = 0
+limit_top = 0
+limit_right = 1200
+limit_bottom = 400
+script = ExtResource("3_camera")
+target_path = NodePath("../Player")
+
+[node name="DebugOverlay" parent="." instance=ExtResource("4_overlay")]
