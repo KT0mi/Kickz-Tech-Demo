@@ -84,3 +84,26 @@ extends Resource
 @export_group("Kick: ceiling")
 ## Downward speed when kicking off a ceiling.
 @export var ceiling_kick_speed: float = 280.0
+
+@export_group("Footing")
+## How many air kicks you can do before your legs are "spent".
+@export_range(1, 5) var max_footing: int = 2
+## Footing spent per kick started in the air. Kicks started on the ground are free.
+@export var air_kick_cost: int = 1
+## A wall kick refills footing completely. This is the reward for reading the level.
+@export var wall_kick_restores: bool = true
+## An air kick that connects with the floor (kicking the ground just before landing) refills footing.
+## This is what lets you save a bad landing, if your timing is good.
+@export var floor_kick_restores: bool = true
+## Frames the legs flail when you try to kick with no footing and nothing to push against.
+@export var flail_frames: int = 10
+
+@export_group("Landing")
+## Landing while a mid-air kick is still going: a short stumble.
+@export var stumble_time: float = 0.2
+## Speed multiplier while stumbling (you can still shuffle along).
+@export_range(0.0, 1.0) var stumble_speed_mult: float = 0.4
+## Landing with no footing left: you fall on your face and can't act.
+@export var faceplant_time: float = 0.6
+## How fast you stop sliding along the floor on your face (px/s²).
+@export var faceplant_friction: float = 500.0

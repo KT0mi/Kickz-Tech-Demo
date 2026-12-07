@@ -42,8 +42,12 @@ func _draw() -> void:
 
 	# Aim line and reach circle (cast radius included).
 	var radius := (player.surface_cast.shape as CircleShape2D).radius
-	draw_line(hip, hip + aim * reach, Color(1, 1, 0, 0.5), 1.0)
-	draw_arc(hip + aim * reach, radius, 0.0, TAU, 12, Color(1, 1, 0, 0.5), 1.0)
+	# Yellow = a kick would come out. Red = no footing and nothing to push against: it would flail.
+	var aim_color := Color(1, 1, 0, 0.5)
+	if not player.is_on_floor() and player.footing <= 0 and not player.restores_footing(player.probe_surface(aim)):
+		aim_color = Color(1, 0.25, 0.25, 0.7)
+	draw_line(hip, hip + aim * reach, aim_color, 1.0)
+	draw_arc(hip + aim * reach, radius, 0.0, TAU, 12, aim_color, 1.0)
 
 	# Would a kick right now be a floor kick (instant jump)?
 	if player.can_floor_kick() and aim.y >= player.tuning.floor_kick_min_aim_y:
