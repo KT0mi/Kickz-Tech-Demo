@@ -15,7 +15,90 @@ script = ExtResource("1_ctiq7")
 size = Vector2(1000, 16)
 metadata/_custom_type_script = "uid://dwdhnsk6osg17"
 
-[node name="Player" parent="." unique_id=1667360342 instance=ExtResource("2_x4mbn")]
+[node name="Block" type="StaticBody2D" parent="Geometry" unique_id=503429993]
+position = Vector2(384, 192)
+scale = Vector2(0.99999756, 1)
+script = ExtResource("1_ctiq7")
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Block12" type="StaticBody2D" parent="Geometry" unique_id=296094129]
+position = Vector2(256.00003, 192)
+scale = Vector2(0.99999756, 1)
+script = ExtResource("1_ctiq7")
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Block13" type="StaticBody2D" parent="Geometry" unique_id=2004966882]
+position = Vector2(64, 192)
+scale = Vector2(0.99999756, 1)
+script = ExtResource("1_ctiq7")
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Block7" type="StaticBody2D" parent="Geometry" unique_id=736411004]
+position = Vector2(384.00003, 64)
+scale = Vector2(0.99999756, 1)
+script = ExtResource("1_ctiq7")
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Block8" type="StaticBody2D" parent="Geometry" unique_id=1950227495]
+position = Vector2(320.00003, 64)
+scale = Vector2(0.99999756, 1)
+script = ExtResource("1_ctiq7")
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Block9" type="StaticBody2D" parent="Geometry" unique_id=1029219142]
+position = Vector2(256, 64)
+scale = Vector2(0.99999756, 1)
+script = ExtResource("1_ctiq7")
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Block10" type="StaticBody2D" parent="Geometry" unique_id=517631028]
+position = Vector2(192, 64)
+scale = Vector2(0.99999756, 1)
+script = ExtResource("1_ctiq7")
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Block11" type="StaticBody2D" parent="Geometry" unique_id=366484540]
+position = Vector2(128, 64)
+scale = Vector2(0.99999756, 1)
+script = ExtResource("1_ctiq7")
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Block2" type="StaticBody2D" parent="Geometry" unique_id=266692514]
+position = Vector2(480, 192)
+scale = Vector2(0.24000245, 1)
+script = ExtResource("1_ctiq7")
+size = Vector2(64, 64)
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Block3" type="StaticBody2D" parent="Geometry" unique_id=1026323928]
+position = Vector2(479.99997, 128)
+scale = Vector2(0.24000245, 1)
+script = ExtResource("1_ctiq7")
+size = Vector2(64, 64)
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Block4" type="StaticBody2D" parent="Geometry" unique_id=394606675]
+position = Vector2(432, 80)
+scale = Vector2(0.24000245, 1)
+script = ExtResource("1_ctiq7")
+size = Vector2(64, 64)
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Block5" type="StaticBody2D" parent="Geometry" unique_id=922601809]
+position = Vector2(479.99997, 64)
+scale = Vector2(0.24000245, 1)
+script = ExtResource("1_ctiq7")
+size = Vector2(64, 64)
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Block6" type="StaticBody2D" parent="Geometry" unique_id=491815368]
+position = Vector2(480, 0)
+scale = Vector2(0.24000245, 1)
+script = ExtResource("1_ctiq7")
+size = Vector2(64, 64)
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Player" parent="." unique_id=1667360342 groups=["player"] instance=ExtResource("2_x4mbn")]
 position = Vector2(240, 223)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=158436201]

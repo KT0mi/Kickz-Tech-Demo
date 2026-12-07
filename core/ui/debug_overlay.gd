@@ -28,6 +28,7 @@ func _process(_delta: float) -> void:
 		"body  %s   on_floor %s" % [Player.Body.keys()[p.body_state], p.is_on_floor()],
 		"legs  %s (%d)   last %s" % [Player.Legs.keys()[p.legs_state], p.legs_frames_left, Player.KickKind.keys()[p.kick_result]],
 		"vel   %6.1f, %6.1f" % [p.velocity.x, p.velocity.y],
+		"footing %d/%d   last landing %s   down %.2f" % [p.footing, p.tuning.max_footing, Player.Landing.keys()[p.last_landing], maxf(p.body_timer, 0.0)],
 		"coyote %.2f  kickbuf %.2f  jumpbuf %.2f  lock %.2f" % [p.coyote_timer, p.kick_buffer_timer, p.jump_buffer_timer, p.air_control_lock],
 		"R restart  F1 debug  F2 slowmo  F3 freeze  F4 step",
 	]
