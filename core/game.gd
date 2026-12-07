@@ -9,15 +9,29 @@ extends Node
 signal debug_visibility_changed(is_visible: bool)
 
 const SLOWMO_SCALE := 0.25
+## Seconds between dying and the automatic restart (R restarts immediately).
+const RESTART_DELAY := 0.9
 
 var debug_visible: bool = true
 
 var _stepping: bool = false
+var _restart_pending: bool = false
 
 
 func _ready() -> void:
 	# Keep handling input while the tree is paused (needed for freeze/step).
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	Events.player_died.connect(_on_player_died)
+
+
+## Katana Zero loop: die → short beat to see what happened → straight back in.
+func _on_player_died(_player: Node, _hit: HitInfo) -> void:
+	if _restart_pending:
+		return
+	_restart_pending = true
+	await get_tree().create_timer(RESTART_DELAY, true, false, true).timeout
+	if _restart_pending:
+		restart()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -35,6 +49,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func restart() -> void:
+	_restart_pending = false
 	get_tree().paused = false
 	get_tree().reload_current_scene()
 
