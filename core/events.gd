@@ -12,6 +12,8 @@ signal kick_hit(target: Node, hit: HitInfo)
 signal kick_blocked(blocker: Node, hit: HitInfo)
 ## Something with a Hurtbox was destroyed or killed.
 signal enemy_killed(enemy: Node, hit: HitInfo)
+## An enemy was stunned (a bottle hit it).
+signal enemy_stunned(enemy: Node, hit: HitInfo)
 signal prop_destroyed(prop: Node, hit: HitInfo)
 ## The player was hit and died.
 signal player_died(player: Node, hit: HitInfo)

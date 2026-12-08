@@ -22,7 +22,7 @@ size = Vector2(10, 24)
 
 [node name="Player" type="CharacterBody2D" unique_id=1667360342 groups=["player"]]
 collision_layer = 4
-collision_mask = 19
+collision_mask = 147
 floor_snap_length = 4.0
 script = ExtResource("1_bq184")
 tuning = ExtResource("2_h46vi")

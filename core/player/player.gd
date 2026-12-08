@@ -29,6 +29,8 @@ signal kick_whiffed(aim: Vector2)
 signal kick_flailed(aim: Vector2)
 signal footing_changed(footing: int, max_footing: int)
 signal died(hit: HitInfo)
+## An enemy shoved you (direction_x: +1 right, -1 left).
+signal shoved(direction_x: int)
 
 enum Body { GROUNDED, AIRBORNE, STUMBLE, FACEPLANT, ROLL, DEAD }
 enum Legs { READY, STARTUP, ACTIVE, RECOVERY, FLAIL }
@@ -89,6 +91,8 @@ var _assist_shape := CircleShape2D.new()
 
 ## Game time not yet turned into legs frames. See _physics_process.
 var _legs_clock: float = 0.0
+## True while sliding from a shove: no control until the stumble/faceplant ends.
+var _shoved: bool = false
 
 
 func _ready() -> void:
@@ -509,6 +513,22 @@ func _dead_physics(delta: float) -> void:
 	move_and_slide()
 
 
+## Shoved by an enemy you were standing inside (the shield grunt): slid away along
+## the floor, off balance. A stumble by default, a faceplant if tuning says so.
+## Only works on the ground while you're in control.
+func shove(direction_x: int) -> void:
+	if not can_act() or not is_on_floor():
+		return
+	if tuning.shove_faceplants:
+		_enter_down_state(Body.FACEPLANT, tuning.shove_faceplant_time)
+	else:
+		_enter_down_state(Body.STUMBLE, tuning.shove_stumble_time)
+		_shoved = true
+	velocity.x = direction_x * tuning.shove_speed
+	facing = -direction_x  # you're pushed backwards, still facing the one who pushed
+	shoved.emit(direction_x)
+
+
 # --- Footing -----------------------------------------------------------------------
 
 func set_footing(value: int) -> void:
@@ -586,6 +606,9 @@ func _apply_horizontal(input_x: float, delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0.0, tuning.roll_friction * delta)
 		return
 	if body_state == Body.STUMBLE:
+		if _shoved:
+			velocity.x = move_toward(velocity.x, 0.0, tuning.shove_friction * delta)
+			return
 		target *= tuning.stumble_speed_mult
 
 	if is_on_floor():
@@ -703,6 +726,7 @@ func _enter_grounded() -> void:
 
 ## STUMBLE / FACEPLANT / ROLL: the current kick is cancelled and the body is busy for a while.
 func _enter_down_state(state: Body, duration: float) -> void:
+	_shoved = false
 	body_state = state
 	body_timer = duration
 	body_state_length = maxf(duration, 0.001)
@@ -714,6 +738,7 @@ func _update_recovery_states(delta: float) -> void:
 		return
 	body_timer -= delta
 	if body_timer <= 0.0:
+		_shoved = false
 		if is_on_floor():
 			_enter_grounded()  # back on your feet: footing refills
 		else:

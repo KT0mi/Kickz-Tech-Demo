@@ -5,6 +5,9 @@
 [node name="Sfx" type="Node" unique_id=1315397128]
 script = ExtResource("1_a2tel")
 sounds = Dictionary[StringName, AudioStream]({
+&"bottle_break": null,
+&"enemy_stunned": null,
+&"shove": null,
 &"barrel_bounce": null,
 &"ceiling_kick": null,
 &"crate_break": null,

@@ -53,6 +53,7 @@ func _ready() -> void:
 	player.kick_started.connect(_on_kick_started)
 	player.kick_connected.connect(_on_kick_connected)
 	player.kick_flailed.connect(_on_kick_flailed)
+	player.shoved.connect(_on_shoved)
 	Events.kick_hit.connect(_on_kick_hit)
 
 
@@ -129,6 +130,13 @@ func _on_kick_flailed(_aim: Vector2) -> void:
 	# A few panicked bits of nothing: the legs found no footing.
 	Juice.burst(player.hip.global_position, Vector2.UP, 3, 60.0, Vector2(20.0, 40.0), 0.3, 80.0,
 			Color("e0434d"), 1.0, 1.0, 40.0)
+
+
+## Shoved by an enemy: knocked flat-ish and skidding back.
+func _on_shoved(direction_x: int) -> void:
+	visual.squash(Vector2(1.25, 0.8))
+	Juice.dust(player.global_position, Vector2(-direction_x, -0.4), 5, 1.2)
+	Juice.punch(Vector2(direction_x, 0.0), 2.5)
 
 
 # --- Landings -------------------------------------------------------------------------

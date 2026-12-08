@@ -18,8 +18,8 @@ size = Vector2(14, 18)
 size = Vector2(16, 20)
 
 [node name="Barrel" type="RigidBody2D" unique_id=1012392528]
-collision_layer = 16
-collision_mask = 27
+collision_layer = 128
+collision_mask = 147
 mass = 2.0
 physics_material_override = SubResource("PhysicsMaterial_bkmwg")
 gravity_scale = 0.6

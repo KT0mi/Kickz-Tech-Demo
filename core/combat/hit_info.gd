@@ -15,6 +15,9 @@ var damage: int = 1
 ## Set by the receiver if it blocked the hit (e.g. a shield). The attacker checks
 ## this after take_hit() to react: the player gets knocked back, a barrel bounces off.
 var blocked: bool = false
+## If above 0, the hit doesn't hurt: it stuns enemies for this long (s) instead.
+## Used by thrown bottles.
+var stun: float = 0.0
 
 
 
