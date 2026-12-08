@@ -5,6 +5,7 @@ extends Node
 ##   F2 toggle slow motion (x0.25), to watch kicks frame by frame in real time
 ##   F3 freeze / unfreeze the game
 ##   F4 while frozen: advance exactly one physics frame
+##   F5 toggle game feel (Juice: hitstop, shake, particles...) to compare
 
 signal debug_visibility_changed(is_visible: bool)
 
@@ -41,7 +42,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		debug_visible = not debug_visible
 		debug_visibility_changed.emit(debug_visible)
 	elif event.is_action_pressed("debug_slowmo"):
-		Engine.time_scale = SLOWMO_SCALE if Engine.time_scale == 1.0 else 1.0
+		# Goes through Juice, which owns Engine.time_scale (hitstop and slow motion
+		# change it too) and multiplies this in.
+		Juice.debug_time_scale = SLOWMO_SCALE if Juice.debug_time_scale == 1.0 else 1.0
 	elif event.is_action_pressed("debug_freeze"):
 		get_tree().paused = not get_tree().paused
 	elif event.is_action_pressed("debug_step") and get_tree().paused:
@@ -51,6 +54,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func restart() -> void:
 	_restart_pending = false
 	get_tree().paused = false
+	Juice.reset()  # don't carry a death's slow motion into the fresh room
 	get_tree().reload_current_scene()
 
 

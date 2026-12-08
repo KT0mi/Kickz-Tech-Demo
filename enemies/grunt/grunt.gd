@@ -59,7 +59,10 @@ func _enter(new_state: State) -> void:
 	state = new_state
 	state_time = 0.0
 	match new_state:
+		State.WINDUP:
+			Sfx.play(&"enemy_windup", global_position)  # the telegraph you hear
 		State.ATTACK:
+			Sfx.play(&"enemy_attack", global_position)
 			attack_hitbox.position.x = absf(attack_hitbox.position.x) * facing
 			attack_hitbox.activate(Vector2(facing, -0.2))
 			velocity.x = facing * lunge_speed

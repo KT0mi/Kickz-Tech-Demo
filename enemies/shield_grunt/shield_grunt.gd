@@ -70,7 +70,10 @@ func _enter(new_state: State) -> void:
 	state_time = 0.0
 	_in_range_time = 0.0
 	_turn_timer = 0.0
+	if new_state == State.WINDUP:
+		Sfx.play(&"enemy_windup", global_position)
 	if new_state == State.ATTACK:
+		Sfx.play(&"enemy_attack", global_position)
 		attack_hitbox.position.x = absf(attack_hitbox.position.x) * facing
 		attack_hitbox.activate(Vector2(facing, -0.2))
 		velocity.x = facing * lunge_speed
