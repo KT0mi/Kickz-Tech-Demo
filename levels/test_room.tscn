@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://dpqegnr2d3b1f" path="res://core/camera_rig.gd" id="3_hw6vf"]
 [ext_resource type="PackedScene" uid="uid://bgv1lb1s5kfic" path="res://core/ui/debug_overlay.tscn" id="4_hw6vf"]
 [ext_resource type="PackedScene" uid="uid://c2udedwd42mg8" path="res://props/crate/crate.tscn" id="4_np6ep"]
+[ext_resource type="PackedScene" uid="uid://tb7yjtd40epm" path="res://props/barrel/barrel.tscn" id="5_wyybw"]
 
 [node name="TestRoom" type="Node2D" unique_id=178112654]
 
@@ -132,7 +133,7 @@ metadata/_custom_type_script = "uid://dwdhnsk6osg17"
 position = Vector2(432, 80)
 scale = Vector2(0.24000245, 1)
 script = ExtResource("1_ctiq7")
-size = Vector2(64, 64)
+size = Vector2(67, 64)
 metadata/_custom_type_script = "uid://dwdhnsk6osg17"
 
 [node name="Block17" type="StaticBody2D" parent="Geometry" unique_id=2057268121]
@@ -202,14 +203,14 @@ metadata/_custom_type_script = "uid://dwdhnsk6osg17"
 position = Vector2(-80, 64)
 scale = Vector2(0.24000245, 1)
 script = ExtResource("1_ctiq7")
-size = Vector2(64, 64)
+size = Vector2(67, 64)
 metadata/_custom_type_script = "uid://dwdhnsk6osg17"
 
 [node name="Block14" type="StaticBody2D" parent="Geometry" unique_id=1329120121]
 position = Vector2(112, 64)
 scale = Vector2(0.24000245, 1)
 script = ExtResource("1_ctiq7")
-size = Vector2(64, 80)
+size = Vector2(67, 80)
 metadata/_custom_type_script = "uid://dwdhnsk6osg17"
 
 [node name="Block5" type="StaticBody2D" parent="Geometry" unique_id=922601809]
@@ -325,6 +326,9 @@ position = Vector2(-120, 240)
 
 [node name="Crate30" parent="Props" unique_id=373786086 instance=ExtResource("4_np6ep")]
 position = Vector2(96, 256)
+
+[node name="Barrel" parent="Props" unique_id=1012392528 instance=ExtResource("5_wyybw")]
+position = Vector2(72, 184)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=158436201]
 script = ExtResource("3_hw6vf")

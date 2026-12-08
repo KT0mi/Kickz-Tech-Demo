@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bfds02v3kkllr"]
+
+[ext_resource type="Script" uid="uid://35pa8d2mhlpj" path="res://core/audio/sfx.gd" id="1_a2tel"]
+
+[node name="Sfx" type="Node" unique_id=1315397128]
+script = ExtResource("1_a2tel")
+sounds = Dictionary[StringName, AudioStream]({
+&"barrel_bounce": null,
+&"ceiling_kick": null,
+&"crate_break": null,
+&"enemy_attack": null,
+&"enemy_windup": null,
+&"faceplant": null,
+&"flail": null,
+&"footstep": null,
+&"hit_enemy": null,
+&"hit_prop": null,
+&"jump": null,
+&"kick_barrel": null,
+&"kick_whoosh": null,
+&"land": null,
+&"land_hard": null,
+&"player_death": null,
+&"roll": null,
+&"shield_block": null,
+&"slowmo_in": null,
+&"slowmo_out": null,
+&"stumble": null,
+&"wall_kick": null
+})

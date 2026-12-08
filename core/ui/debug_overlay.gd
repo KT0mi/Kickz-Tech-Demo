@@ -6,12 +6,21 @@ extends CanvasLayer
 @onready var label: Label = $Label
 
 var _player: Player
+## Sounds requested recently (shown even before any audio file is assigned).
+var _sounds: PackedStringArray = []
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	Game.debug_visibility_changed.connect(func(v: bool) -> void: visible = v)
 	visible = Game.debug_visible
+	Sfx.requested.connect(_on_sound)
+
+
+func _on_sound(id: StringName) -> void:
+	_sounds.append(String(id))
+	if _sounds.size() > 5:
+		_sounds.remove_at(0)
 
 
 func _process(_delta: float) -> void:
@@ -30,6 +39,7 @@ func _process(_delta: float) -> void:
 		"vel   %6.1f, %6.1f" % [p.velocity.x, p.velocity.y],
 		"footing %d/%d   last landing %s   down %.2f" % [p.footing, p.tuning.max_footing, Player.Landing.keys()[p.last_landing], maxf(p.body_timer, 0.0)],
 		"coyote %.2f  kickbuf %.2f  jumpbuf %.2f  lock %.2f" % [p.coyote_timer, p.kick_buffer_timer, p.jump_buffer_timer, p.air_control_lock],
-		"R restart  F1 debug  F2 slowmo  F3 freeze  F4 step",
+		"juice %s%s   sfx: %s" % ["ON" if Juice.enabled else "OFF", "  [HITSTOP]" if Juice.is_hitstopped() else "", ", ".join(_sounds)],
+		"R restart  F1 debug  F2 slowmo  F3 freeze  F4 step  F5 juice",
 	]
 	label.text = "\n".join(lines)

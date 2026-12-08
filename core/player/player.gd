@@ -87,6 +87,9 @@ var last_contact_normal: Vector2 = Vector2.ZERO
 ## Shape reused for the aim-assist query (built once).
 var _assist_shape := CircleShape2D.new()
 
+## Game time not yet turned into legs frames. See _physics_process.
+var _legs_clock: float = 0.0
+
 
 func _ready() -> void:
 	if tuning == null:
@@ -110,7 +113,17 @@ func _physics_process(delta: float) -> void:
 
 	var input_x := Input.get_axis("move_left", "move_right")
 
-	_update_legs()
+	# Kick frame data is counted in frames of GAME time, not physics ticks. Godot keeps
+	# ticking physics 60 times per real second whatever Engine.time_scale is, and only
+	# shrinks delta: during a hitstop (time_scale 0) the ticks still come, with delta 0,
+	# and in slow motion they come at full rate with a small delta. Counting ticks would
+	# let a kick play out during a hitstop, or at full speed in slow motion.
+	# So: one legs frame per 1/60 s of game time. At normal speed that's exactly one per tick.
+	var frame_time := 1.0 / Engine.physics_ticks_per_second
+	_legs_clock += delta
+	while _legs_clock >= frame_time - 0.000001:
+		_legs_clock -= frame_time
+		_update_legs()
 	_apply_horizontal(input_x, delta)
 	_apply_gravity(delta)
 	_apply_corner_correction(delta)
@@ -666,6 +679,7 @@ func _land(fall_speed: float) -> void:
 		Landing.ROLL:
 			_register_contact(KickKind.FLOOR, global_position, Vector2.UP)
 			_enter_down_state(Body.ROLL, tuning.roll_time)
+			gain_footing(1)
 	landed.emit(fall_speed, quality)
 
 

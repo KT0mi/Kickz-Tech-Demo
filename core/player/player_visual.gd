@@ -13,6 +13,14 @@ extends Node2D
 ##   * pips above the head (filled = footing left), flashing when it refills
 ##   * legs turn red when you're in the air with no footing left
 ##   * stumble / faceplant / flail each have their own pose
+##
+##
+##   * squash & stretch: squash(Vector2) sets this node's scale for an instant, and a
+##     spring brings it back to 1 with a little wobble. This node sits at the
+##     player's feet, so scaling it squashes toward the floor, as it should.
+##   * afterimages: every body line and box drawn is also recorded, so
+##     PlayerAfterimages can copy the exact silhouette of this frame.
+
 
 const THIGH := 6.0
 const SHIN := 6.0
@@ -34,6 +42,9 @@ const COLOR_SPENT := Color("e0434d")
 ## Stride length (px of movement per full run cycle).
 @export var stride: float = 22.0
 @export var step_height: float = 3.0
+## Squash & stretch spring. Lower damping = more wobble.
+@export var squash_stiffness: float = 900.0
+@export var squash_damping: float = 20.0
 ## The last part of a faceplant (0-1) spent getting back up.
 @export_range(0.0, 1.0) var get_up_portion: float = 0.35
 
@@ -45,6 +56,11 @@ var _run_phase: float = 0.0
 var _pip_alpha: float = 0.0
 var _pip_flash: float = 0.0
 var _last_footing: int = -1
+var _scale_vel: Vector2 = Vector2.ZERO
+## What _draw drew this frame, for afterimages: [from, to, width] lines and Rect2 boxes.
+var _ghost_lines: Array = []
+var _ghost_boxes: Array[Rect2] = []
+
 
 
 func _ready() -> void:
@@ -63,7 +79,54 @@ func _process(delta: float) -> void:
 		return
 	_update_feet(delta)
 	_update_pips(delta)
+	_update_squash(delta)
 	queue_redraw()
+
+# --- Squash & stretch --------------------------------------------------------------------
+
+## Squash or stretch right now, e.g. Vector2(1.3, 0.75) = flattened by a landing,
+## Vector2(0.8, 1.25) = stretched by a jump. Springs back to normal by itself.
+func squash(amount: Vector2) -> void:
+	if not Juice.enabled:
+		return
+	scale = amount
+	_scale_vel = Vector2.ZERO
+
+
+func _update_squash(delta: float) -> void:
+	if delta <= 0.0:
+		return  # hitstop: hold the pose, which sells the impact
+	var accel := (Vector2.ONE - scale) * squash_stiffness - _scale_vel * squash_damping
+	_scale_vel += accel * delta
+	scale += _scale_vel * delta
+	if (scale - Vector2.ONE).length() < 0.005 and _scale_vel.length() < 0.05:
+		scale = Vector2.ONE
+		_scale_vel = Vector2.ZERO
+
+
+## The silhouette drawn this frame, in global coordinates, for an afterimage:
+## {"lines": [[from, to, width], ...], "boxes": [PackedVector2Array (4 corners), ...]}
+func capture_silhouette() -> Dictionary:
+	var xf := get_global_transform()
+	var lines: Array = []
+	for l in _ghost_lines:
+		lines.append([xf * (l[0] as Vector2), xf * (l[1] as Vector2), l[2]])
+	var boxes: Array = []
+	for r in _ghost_boxes:
+		boxes.append(PackedVector2Array([xf * r.position, xf * Vector2(r.end.x, r.position.y),
+				xf * r.end, xf * Vector2(r.position.x, r.end.y)]))
+	return {"lines": lines, "boxes": boxes}
+
+
+## draw_line / draw_rect that also remember the shape for afterimages.
+func _line(from: Vector2, to: Vector2, color: Color, width: float) -> void:
+	draw_line(from, to, color, width)
+	_ghost_lines.append([from, to, width])
+
+
+func _box(rect: Rect2, color: Color) -> void:
+	draw_rect(rect, color)
+	_ghost_boxes.append(rect)
 
 
 # --- Pose ---------------------------------------------------------------------------
@@ -150,6 +213,8 @@ func _update_pips(delta: float) -> void:
 # --- Drawing ---------------------------------------------------------------------------
 
 func _draw() -> void:
+	_ghost_lines.clear()
+	_ghost_boxes.clear()
 	if player == null:
 		return
 	var f := float(player.facing)
@@ -169,9 +234,10 @@ func _draw() -> void:
 	_draw_leg(hip, _foot_target(back_leg), leg_back, COLOR_LEG_BACK, f)
 
 	# Torso + head.
-	draw_line(hip, shoulder, COLOR_BODY, 4.0)
+	_line(hip, shoulder, COLOR_BODY, 4.0)
 	var head_center := shoulder + spine * 3.5
-	draw_rect(Rect2(head_center - Vector2(2.5, 2.5), Vector2(5.0, 5.0)), COLOR_HEAD)
+	_box(Rect2(head_center - Vector2(2.5, 2.5), Vector2(5.0, 5.0)), COLOR_HEAD)
+
 
 	# Hands tied behind the back: a short arm stub and a red rope knot at the lower back.
 	var knot := hip.lerp(shoulder, 0.25) + back * 3.0
@@ -223,9 +289,9 @@ func _draw_leg(hip: Vector2, foot_rel: Vector2, color: Color, foot_color: Color,
 	var a := acos(clampf(cos_a, -1.0, 1.0))
 	var knee := hip + dir.rotated(-a * f) * THIGH
 	var foot := hip + dir * dist
-	draw_line(hip, knee, color, 2.0)
-	draw_line(knee, foot, color, 2.0)
-	draw_rect(Rect2(foot - Vector2(1.0, 1.0), Vector2(2.0 + absf(f), 2.0)), foot_color)
+	_line(hip, knee, color, 2.0)
+	_line(knee, foot, color, 2.0)
+	_box(Rect2(foot - Vector2(1.0, 1.0), Vector2(2.0 + absf(f), 2.0)), foot_color)
 
 
 ## One small square per footing charge, centred above the head.

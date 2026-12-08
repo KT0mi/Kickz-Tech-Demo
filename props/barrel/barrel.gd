@@ -22,9 +22,9 @@ extends RigidBody2D
 ## Collision: body on "props" (layer 5), colliding with world, one_way, enemies
 ## and props, so it bumps into enemy bodies and other barrels. The player stands on it.
 
-const COLOR_BODY := Color("9c3b2e")
-const COLOR_BAND := Color("4a1f1a")
-const COLOR_ARMED := Color("ffb35c")
+const COLOR_BODY := Color("32652fff")
+const COLOR_BAND := Color("042a1dff")
+const COLOR_ARMED := Color("8a591aff")
 
 ## Speed given by a kick (px/s), along the kick direction.
 @export var kick_speed: float = 300.0
@@ -57,6 +57,8 @@ var _slow_time: float = 0.0
 var _travel_velocity: Vector2 = Vector2.ZERO
 ## Half the size of the body: set from the collision shape.
 var _half: Vector2 = Vector2(6.0, 8.0)
+## Speed last physics frame: a bump's sound is as loud as the speed *before* it.
+var _prev_speed: float = 0.0
 
 
 func _ready() -> void:
@@ -69,6 +71,20 @@ func _ready() -> void:
 	var rect := ($CollisionShape2D as CollisionShape2D).shape as RectangleShape2D
 	if rect:
 		_half = rect.size * 0.5
+	# Report touches, for the bump sound (off by default on rigid bodies).
+	contact_monitor = true
+	max_contacts_reported = 2
+	body_entered.connect(_on_body_entered)
+
+
+## Thud when it lands or bumps into something, louder the faster it was going.
+func _on_body_entered(_body: Node) -> void:
+	if _prev_speed < 60.0:
+		return
+	var loudness := clampf(inverse_lerp(60.0, 300.0, _prev_speed), 0.0, 1.0)
+	Sfx.play(&"barrel_bounce", global_position, lerpf(-14.0, 0.0, loudness))
+	if _prev_speed > 150.0:
+		Juice.dust(global_position + Vector2(0.0, _half.y), Vector2.UP, 3, 0.8)
 
 
 func is_armed() -> bool:
@@ -102,6 +118,7 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
+	_prev_speed = linear_velocity.length()
 	if is_armed() and _pending_velocity == null:
 		if linear_velocity.length() >= lethal_speed:
 			_slow_time = 0.0
