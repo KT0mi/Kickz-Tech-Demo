@@ -2,17 +2,19 @@
 
 [ext_resource type="Script" uid="uid://dwdhnsk6osg17" path="res://levels/block.gd" id="1_ctiq7"]
 [ext_resource type="PackedScene" uid="uid://c5yhsba7qd4qj" path="res://core/player/player.tscn" id="2_x4mbn"]
+[ext_resource type="PackedScene" uid="uid://binhmawhmi1xq" path="res://enemies/dummy/dummy.tscn" id="3_e6vom"]
 [ext_resource type="Script" uid="uid://dpqegnr2d3b1f" path="res://core/camera_rig.gd" id="3_hw6vf"]
 [ext_resource type="PackedScene" uid="uid://bgv1lb1s5kfic" path="res://core/ui/debug_overlay.tscn" id="4_hw6vf"]
+[ext_resource type="PackedScene" uid="uid://c2udedwd42mg8" path="res://props/crate/crate.tscn" id="4_np6ep"]
 
 [node name="TestRoom" type="Node2D" unique_id=178112654]
 
 [node name="Geometry" type="Node2D" parent="." unique_id=1287397103]
 
 [node name="Floor" type="StaticBody2D" parent="Geometry" unique_id=1064048557]
-position = Vector2(-262, 253)
+position = Vector2(-264, 256)
 script = ExtResource("1_ctiq7")
-size = Vector2(1000, 16)
+size = Vector2(760, 16)
 metadata/_custom_type_script = "uid://dwdhnsk6osg17"
 
 [node name="Block" type="StaticBody2D" parent="Geometry" unique_id=503429993]
@@ -29,6 +31,18 @@ metadata/_custom_type_script = "uid://dwdhnsk6osg17"
 
 [node name="Block13" type="StaticBody2D" parent="Geometry" unique_id=2004966882]
 position = Vector2(64, 192)
+scale = Vector2(0.99999756, 1)
+script = ExtResource("1_ctiq7")
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Block15" type="StaticBody2D" parent="Geometry" unique_id=828879957]
+position = Vector2(-192, 192)
+scale = Vector2(0.99999756, 1)
+script = ExtResource("1_ctiq7")
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Block16" type="StaticBody2D" parent="Geometry" unique_id=2039051108]
+position = Vector2(-256, 128)
 scale = Vector2(0.99999756, 1)
 script = ExtResource("1_ctiq7")
 metadata/_custom_type_script = "uid://dwdhnsk6osg17"
@@ -63,6 +77,43 @@ scale = Vector2(0.99999756, 1)
 script = ExtResource("1_ctiq7")
 metadata/_custom_type_script = "uid://dwdhnsk6osg17"
 
+[node name="Block24" type="StaticBody2D" parent="Geometry" unique_id=1912220815]
+position = Vector2(-64, 64)
+scale = Vector2(0.99999756, 1)
+script = ExtResource("1_ctiq7")
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Block25" type="StaticBody2D" parent="Geometry" unique_id=1761897337]
+position = Vector2(0, 64)
+scale = Vector2(0.99999756, 1)
+script = ExtResource("1_ctiq7")
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Block26" type="StaticBody2D" parent="Geometry" unique_id=1034796363]
+position = Vector2(-208, 0)
+scale = Vector2(0.99999756, 1)
+script = ExtResource("1_ctiq7")
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Block31" type="StaticBody2D" parent="Geometry" unique_id=110530774]
+position = Vector2(-344, 0)
+scale = Vector2(0.99999756, 1)
+script = ExtResource("1_ctiq7")
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Block32" type="StaticBody2D" parent="Geometry" unique_id=384319538]
+position = Vector2(-280, 0)
+scale = Vector2(0.99999756, 1)
+script = ExtResource("1_ctiq7")
+size = Vector2(72, 16)
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Block27" type="StaticBody2D" parent="Geometry" unique_id=1727533975]
+position = Vector2(-344, 208)
+scale = Vector2(0.99999756, 1)
+script = ExtResource("1_ctiq7")
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
 [node name="Block2" type="StaticBody2D" parent="Geometry" unique_id=266692514]
 position = Vector2(480, 192)
 scale = Vector2(0.24000245, 1)
@@ -84,6 +135,83 @@ script = ExtResource("1_ctiq7")
 size = Vector2(64, 64)
 metadata/_custom_type_script = "uid://dwdhnsk6osg17"
 
+[node name="Block17" type="StaticBody2D" parent="Geometry" unique_id=2057268121]
+position = Vector2(-208, 144)
+scale = Vector2(0.24000245, 1)
+script = ExtResource("1_ctiq7")
+size = Vector2(66, 64)
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Block28" type="StaticBody2D" parent="Geometry" unique_id=1739895196]
+position = Vector2(-344, 144)
+scale = Vector2(0.24000245, 1)
+script = ExtResource("1_ctiq7")
+size = Vector2(64, 64)
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Block29" type="StaticBody2D" parent="Geometry" unique_id=2094755232]
+position = Vector2(-344, 80)
+scale = Vector2(0.24000245, 1)
+script = ExtResource("1_ctiq7")
+size = Vector2(64, 64)
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Block30" type="StaticBody2D" parent="Geometry" unique_id=834901250]
+position = Vector2(-344, 16)
+scale = Vector2(0.24000245, 1)
+script = ExtResource("1_ctiq7")
+size = Vector2(64, 64)
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Block18" type="StaticBody2D" parent="Geometry" unique_id=143031914]
+position = Vector2(-272, 80)
+scale = Vector2(0.24000245, 1)
+script = ExtResource("1_ctiq7")
+size = Vector2(66, 64)
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Block19" type="StaticBody2D" parent="Geometry" unique_id=32326914]
+position = Vector2(-280, 208)
+scale = Vector2(0.24000245, 1)
+script = ExtResource("1_ctiq7")
+size = Vector2(67, 64)
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Block20" type="StaticBody2D" parent="Geometry" unique_id=653676873]
+position = Vector2(-208, 16)
+scale = Vector2(0.24000245, 1)
+script = ExtResource("1_ctiq7")
+size = Vector2(64, 64)
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Block21" type="StaticBody2D" parent="Geometry" unique_id=832738736]
+position = Vector2(-144, 64)
+scale = Vector2(0.24000245, 1)
+script = ExtResource("1_ctiq7")
+size = Vector2(64, 64)
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Block22" type="StaticBody2D" parent="Geometry" unique_id=90950764]
+position = Vector2(-144, 0)
+scale = Vector2(0.24000245, 1)
+script = ExtResource("1_ctiq7")
+size = Vector2(64, 64)
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Block23" type="StaticBody2D" parent="Geometry" unique_id=931384391]
+position = Vector2(-80, 64)
+scale = Vector2(0.24000245, 1)
+script = ExtResource("1_ctiq7")
+size = Vector2(64, 64)
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Block14" type="StaticBody2D" parent="Geometry" unique_id=1329120121]
+position = Vector2(112, 64)
+scale = Vector2(0.24000245, 1)
+script = ExtResource("1_ctiq7")
+size = Vector2(64, 80)
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
 [node name="Block5" type="StaticBody2D" parent="Geometry" unique_id=922601809]
 position = Vector2(479.99997, 64)
 scale = Vector2(0.24000245, 1)
@@ -98,8 +226,105 @@ script = ExtResource("1_ctiq7")
 size = Vector2(64, 64)
 metadata/_custom_type_script = "uid://dwdhnsk6osg17"
 
-[node name="Player" parent="." unique_id=1667360342 groups=["player"] instance=ExtResource("2_x4mbn")]
-position = Vector2(240, 223)
+[node name="Player" parent="." unique_id=1667360342 instance=ExtResource("2_x4mbn")]
+position = Vector2(192, 248)
+
+[node name="Enemies" type="Node2D" parent="." unique_id=385335013]
+
+[node name="Dummy" parent="Enemies" unique_id=1372195211 instance=ExtResource("3_e6vom")]
+position = Vector2(-32, 256)
+
+[node name="Props" type="Node2D" parent="." unique_id=1677220652]
+
+[node name="Crate" parent="Props" unique_id=279118050 instance=ExtResource("4_np6ep")]
+position = Vector2(-40, 64)
+
+[node name="Crate2" parent="Props" unique_id=2014814247 instance=ExtResource("4_np6ep")]
+position = Vector2(-24, 64)
+
+[node name="Crate3" parent="Props" unique_id=212897600 instance=ExtResource("4_np6ep")]
+position = Vector2(-8, 64)
+
+[node name="Crate4" parent="Props" unique_id=966931458 instance=ExtResource("4_np6ep")]
+position = Vector2(8, 64)
+
+[node name="Crate5" parent="Props" unique_id=1171467746 instance=ExtResource("4_np6ep")]
+position = Vector2(24, 64)
+
+[node name="Crate6" parent="Props" unique_id=2021507884 instance=ExtResource("4_np6ep")]
+position = Vector2(16, 48)
+
+[node name="Crate7" parent="Props" unique_id=1798443507 instance=ExtResource("4_np6ep")]
+position = Vector2(0, 48)
+
+[node name="Crate8" parent="Props" unique_id=1753056447 instance=ExtResource("4_np6ep")]
+position = Vector2(-16, 48)
+
+[node name="Crate9" parent="Props" unique_id=9576630 instance=ExtResource("4_np6ep")]
+position = Vector2(-32, 48)
+
+[node name="Crate10" parent="Props" unique_id=6155635 instance=ExtResource("4_np6ep")]
+position = Vector2(-24, 32)
+
+[node name="Crate11" parent="Props" unique_id=999177996 instance=ExtResource("4_np6ep")]
+position = Vector2(-8, 32)
+
+[node name="Crate12" parent="Props" unique_id=1253613681 instance=ExtResource("4_np6ep")]
+position = Vector2(8, 32)
+
+[node name="Crate13" parent="Props" unique_id=1773185870 instance=ExtResource("4_np6ep")]
+position = Vector2(0, 16)
+
+[node name="Crate14" parent="Props" unique_id=1042653796 instance=ExtResource("4_np6ep")]
+position = Vector2(-16, 16)
+
+[node name="Crate15" parent="Props" unique_id=452469472 instance=ExtResource("4_np6ep")]
+position = Vector2(-8, 0)
+
+[node name="Crate16" parent="Props" unique_id=544397379 instance=ExtResource("4_np6ep")]
+position = Vector2(384, 64)
+
+[node name="Crate17" parent="Props" unique_id=1532891954 instance=ExtResource("4_np6ep")]
+position = Vector2(192, 64)
+
+[node name="Crate18" parent="Props" unique_id=910646473 instance=ExtResource("4_np6ep")]
+position = Vector2(256, 64)
+
+[node name="Crate19" parent="Props" unique_id=513281896 instance=ExtResource("4_np6ep")]
+position = Vector2(320, 64)
+
+[node name="Crate20" parent="Props" unique_id=1033950323 instance=ExtResource("4_np6ep")]
+position = Vector2(288, 192)
+
+[node name="Crate21" parent="Props" unique_id=1951336456 instance=ExtResource("4_np6ep")]
+position = Vector2(-264, 80)
+
+[node name="Crate22" parent="Props" unique_id=1104050512 instance=ExtResource("4_np6ep")]
+position = Vector2(-264, 64)
+
+[node name="Crate23" parent="Props" unique_id=1999952807 instance=ExtResource("4_np6ep")]
+position = Vector2(-264, 48)
+
+[node name="Crate24" parent="Props" unique_id=1921915500 instance=ExtResource("4_np6ep")]
+position = Vector2(-264, 32)
+
+[node name="Crate25" parent="Props" unique_id=1403788841 instance=ExtResource("4_np6ep")]
+position = Vector2(-128, 256)
+
+[node name="Crate26" parent="Props" unique_id=271059633 instance=ExtResource("4_np6ep")]
+position = Vector2(-112, 256)
+
+[node name="Crate27" parent="Props" unique_id=1471680013 instance=ExtResource("4_np6ep")]
+position = Vector2(-144, 256)
+
+[node name="Crate28" parent="Props" unique_id=1622207767 instance=ExtResource("4_np6ep")]
+position = Vector2(-136, 240)
+
+[node name="Crate29" parent="Props" unique_id=1958365391 instance=ExtResource("4_np6ep")]
+position = Vector2(-120, 240)
+
+[node name="Crate30" parent="Props" unique_id=373786086 instance=ExtResource("4_np6ep")]
+position = Vector2(96, 256)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=158436201]
 script = ExtResource("3_hw6vf")

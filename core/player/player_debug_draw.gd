@@ -44,7 +44,7 @@ func _draw() -> void:
 	var radius := (player.surface_cast.shape as CircleShape2D).radius
 		# Yellow = a kick would come out. Red = no footing and nothing to push against: it would flail.
 	var aim_color := Color(1, 1, 0, 0.5)
-	if not player.is_on_floor() and player.footing <= 0 and not player.restores_footing(player.probe_surface(aim)):
+	if not player.is_on_floor() and player.footing <= 0 and not player.would_desperation_kick_work(aim):
 		aim_color = Color(1, 0.25, 0.25, 0.7)
 	draw_line(hip, hip + aim * reach, aim_color, 1.0)
 	draw_arc(hip + aim * reach, radius, 0.0, TAU, 12, aim_color, 1.0)

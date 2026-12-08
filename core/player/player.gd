@@ -3,7 +3,7 @@ extends CharacterBody2D
 
 ## Two state machines run side by side:
 ##   * Body (locomotion): velocity, gravity, landing.
-##     GROUNDED / AIRBORNE, plus STUMBLE / FACEPLANT after a bad landing.
+##     GROUNDED / AIRBORNE, plus STUMBLE / FACEPLANT / ROLL after landing, and DEAD.
 ##   * Legs (action): the kick. READY -> STARTUP -> ACTIVE -> RECOVERY -> READY,
 ##     or FLAIL when you try to kick with no footing.
 ## They're separate so a kick never stops you walking. The legs only change
@@ -13,11 +13,14 @@ extends CharacterBody2D
 ##   floor   -> launched up (that's the jump; aim diagonally for a long jump)
 ##   wall    -> launched away from the wall
 ##   ceiling -> launched down
+##   enemy   -> it takes the hit, you get a lighter push away (or a pogo bounce)
 ##   nothing -> whiff (on the ground it's just an attack; movement continues)
 ##
-## Footing: a few charges. Air kicks spend them; landing on your feet, wall
-## kicks and floor kicks refill them. Land with none left and you faceplant.
-## Land while a mid-air kick is still going and you stumble.
+## Footing: a few charges. Air kicks spend them. Landing on your feet and wall
+## kicks refill them; hitting an enemy or prop gives one back. Land with none
+## left and you faceplant, unless you kick at the floor right as you touch
+## down, which turns it into a roll. Land mid-kick and you stumble.
+
 
 signal landed(impact_speed: float, quality: Landing)
 signal kick_started(aim: Vector2)
@@ -25,16 +28,21 @@ signal kick_connected(kind: KickKind, point: Vector2, normal: Vector2)
 signal kick_whiffed(aim: Vector2)
 signal kick_flailed(aim: Vector2)
 signal footing_changed(footing: int, max_footing: int)
+signal died(hit: HitInfo)
 
-enum Body { GROUNDED, AIRBORNE, STUMBLE, FACEPLANT }
+enum Body { GROUNDED, AIRBORNE, STUMBLE, FACEPLANT, ROLL, DEAD }
 enum Legs { READY, STARTUP, ACTIVE, RECOVERY, FLAIL }
-enum KickKind { NONE, FLOOR, WALL, CEILING }
-enum Landing { CLEAN, STUMBLE, FACEPLANT }
+enum KickKind { NONE, FLOOR, WALL, CEILING, TARGET }
+enum Landing { CLEAN, STUMBLE, FACEPLANT, ROLL }
+
+const TEAM := &"player"
 
 @export var tuning : PlayerTuning
 
 @onready var hip: Marker2D = $Hip
 @onready var surface_cast: ShapeCast2D = $Hip/SurfaceCast
+@onready var hit_cast: ShapeCast2D = $Hip/HitCast
+@onready var hurtbox: Hurtbox = $Hurtbox
 
 var body_state: Body = Body.AIRBORNE
 var legs_state: Legs = Legs.READY
@@ -64,9 +72,9 @@ var _jump_cut_allowed: bool = false
 var footing: int = 0
 ## Was the current kick started in the air? Only air kicks cause a stumble when you land mid-kick.
 var kick_from_air: bool = false
-## A kick started at 0 footing: it may only connect with surfaces that give footing back.
+## A kick started at 0 footing: it can only kick off a wall, or save a landing..
 var _desperation_kick: bool = false
-## Time left in STUMBLE / FACEPLANT, and how long that state lasts in total.
+## Time left in STUMBLE / FACEPLANT / ROLL, and how long that state lasts in total.
 var body_timer: float = 0.0
 var body_state_length: float = 1.0
 ## Quality of the most recent landing, for the visuals and the debug overlay.
@@ -76,15 +84,26 @@ var last_landing: Landing = Landing.CLEAN
 var last_contact_point: Vector2 = Vector2.ZERO
 var last_contact_normal: Vector2 = Vector2.ZERO
 
+## Shape reused for the aim-assist query (built once).
+var _assist_shape := CircleShape2D.new()
+
 
 func _ready() -> void:
 	if tuning == null:
 		tuning = PlayerTuning.new()
-	# The surface cast is updated by hand (force_shapecast_update) only on the frames that need it.
+	# The casts are updated by hand (force_shapecast_update) only on the frames that need them.
 	surface_cast.enabled = false
+	hit_cast.enabled = false
+	hit_cast.add_exception(hurtbox)  # never kick yourself
+	hurtbox.team = TEAM
+	hurtbox.hit_received.connect(_on_hurt)
 	set_footing(tuning.max_footing)
 
 func _physics_process(delta: float) -> void:
+	if body_state == Body.DEAD:
+		_dead_physics(delta)
+		return
+	
 	_tick_timers(delta)
 	_read_buffered_input()
 	_update_recovery_states(delta)
@@ -145,7 +164,7 @@ func _launch_button_held() -> bool:
 # --- Legs (kick) state machine -------------------------------------------------
 
 func _update_legs() -> void:
-	# 0. Stumbling or on your face: the legs can't do anything. Presses stay
+	# 0. Stumbling, rolling or on your face: the legs can't do anything. Presses stay
 	#    in the buffer, so one made just before you recover still comes out.
 	if not can_act():
 		return
@@ -166,9 +185,9 @@ func _update_legs() -> void:
 			kick_buffer_timer = 0.0
 			_start_floor_kick(aim)
 			return
-		# Kick-cancel: once a kick has connected (floor, wall, ceiling), the rest of its
-		# animation can be cut short by a new kick. That's what lets you kick straight
-		# out of a jump or a wall kick. A whiff has to play out its full recovery.
+		# Kick-cancel: once a kick has connected (floor, wall, ceiling, enemy), the rest
+		# of its animation can be cut short by a new kick. That's what lets you kick
+		# straight out of a jump, a wall kick or a hit. A whiff plays out its full recovery.
 		if legs_state == Legs.READY or kick_result != KickKind.NONE:
 			kick_buffer_timer = 0.0
 			_try_start_kick(aim)
@@ -211,8 +230,9 @@ func get_legs_phase_progress() -> float:
 ## Decide whether a kick (not a ground floor kick) can come out, and pay for it.
 ##   * On the ground: free.
 ##   * In the air with footing: costs air_kick_cost.
-##   * In the air with no footing: only if a surface that gives footing back is in
-##     reach right now (a "desperation kick"). Otherwise the legs flail.
+##   * In the air with no footing (a "desperation kick"): only if it can kick off
+##     a wall, or save the landing (aimed steeply at a floor you'll reach in time).
+##     Otherwise the legs flail.
 func _try_start_kick(aim: Vector2) -> void:
 	var in_air := not is_on_floor()
 	if not in_air:
@@ -222,12 +242,19 @@ func _try_start_kick(aim: Vector2) -> void:
 		set_footing(footing - tuning.air_kick_cost)
 		_start_kick(aim, true)
 		return
-	if restores_footing(probe_surface(aim, _fall_lookahead())):
+	if would_desperation_kick_work(aim):
 		_start_kick(aim, true)
 		_desperation_kick = true
 		return
 	_start_flail(aim)
 
+## At 0 footing: is there a wall to kick off, or a floor to roll onto, in reach?
+## Also used by the debug drawing (red aim line = this is false).
+func would_desperation_kick_work(aim: Vector2) -> bool:
+	var surface := probe_surface(aim, _fall_lookahead())
+	if restores_footing(surface):
+		return true
+	return surface == KickKind.FLOOR and _aim_allows_roll_save(aim)
 
 func _start_kick(aim: Vector2, from_air: bool) -> void:
 	kick_aim = aim
@@ -282,13 +309,23 @@ static func _classify_normal(normal: Vector2) -> KickKind:
 	return KickKind.NONE  # steep slopes / corners don't count, for now
 
 
-## Sweep the kick shape along the aim and see what it touches.
+## Every active frame: did the kick touch something? Targets (enemies, props)
+## take priority over surfaces: kicking an enemy standing by a wall hits the enemy.
 func _try_connect() -> void:
+	if not _desperation_kick:  # with no footing, you can't kick enemies
+		var target := find_target(kick_aim)
+		if target:
+			_hit_target(target)
+			return
+	
 	var kind := probe_surface(kick_aim)
 	if kind == KickKind.NONE:
 		return
-	if _desperation_kick and not restores_footing(kind):
-		return  # with no footing you can only push off things that give it back
+	if _desperation_kick:
+		# At 0 footing only a wall kick connects mid-air. A floor-aimed desperation
+		# kick waits for touchdown (see _land): it's a roll save, never a bounce.
+		if kind != KickKind.WALL or not restores_footing(kind):
+			return
 
 	var normal := surface_cast.get_collision_normal(0)
 	var point := surface_cast.get_collision_point(0)
@@ -311,13 +348,29 @@ func _fall_lookahead() -> Vector2:
 	return Vector2(0.0, maxf(velocity.y, 0.0) * kick_time)
 
 
-## Is a kick aimed at the floor still winding up or active? If you land now,
-## the foot hits the floor first: that's a floor kick, not a landing.
+## A kick aimed at the floor (with footing) that's still winding up or active when
+## you touch down: the foot hits the floor first, so it's a floor kick, not a landing.
 func _kick_meets_floor_on_landing() -> bool:
 	return kick_from_air \
+		and not _desperation_kick \
 		and legs_state in [Legs.STARTUP, Legs.ACTIVE] \
 		and kick_result == KickKind.NONE \
 		and kick_aim.y >= tuning.floor_kick_min_aim_y
+
+func _aim_allows_roll_save(aim: Vector2) -> bool:
+	return tuning.roll_save_enabled and aim.y >= tuning.roll_save_min_aim_y
+
+
+## The roll save: a desperation kick aimed steeply at the floor, in its ACTIVE
+## frames (optionally STARTUP too) at the exact moment you touch down.
+func _roll_save_ready() -> bool:
+	if not (_desperation_kick and kick_from_air and kick_result == KickKind.NONE):
+		return false
+	if not _aim_allows_roll_save(kick_aim):
+		return false
+	if legs_state == Legs.ACTIVE:
+		return true
+	return legs_state == Legs.STARTUP and tuning.roll_save_counts_startup
 
 
 func restores_footing(kind: KickKind) -> bool:
@@ -327,6 +380,104 @@ func restores_footing(kind: KickKind) -> bool:
 		KickKind.FLOOR:
 			return tuning.floor_kick_restores
 	return false
+
+# --- Hitting enemies and props -------------------------------------------------------
+
+## The Hurtbox this kick would hit, or null.
+## 1. Exact: sweep along the aim.
+## 2. Aim assist: the hurtbox in reach that's closest to the aim, within
+##    aim_assist_degrees, with no wall in between.
+func find_target(aim: Vector2) -> Hurtbox:
+	var reach := tuning.kick_reach + tuning.target_reach_bonus
+	hit_cast.target_position = aim * reach
+	hit_cast.force_shapecast_update()
+	for i in hit_cast.get_collision_count():
+		var hb := hit_cast.get_collider(i) as Hurtbox
+		# The cast only sees hurtboxes, so check walls separately: no kicking through them.
+		if hb and hb.can_be_hit_by(TEAM) and _line_of_sight(hit_cast.get_collision_point(i)):
+			return hb
+
+	if tuning.aim_assist_degrees <= 0.0:
+		return null
+	_assist_shape.radius = reach + (hit_cast.shape as CircleShape2D).radius
+	var params := PhysicsShapeQueryParameters2D.new()
+	params.shape = _assist_shape
+	params.transform = Transform2D(0.0, hip.global_position)
+	params.collide_with_areas = true
+	params.collide_with_bodies = false
+	params.collision_mask = hit_cast.collision_mask
+	params.exclude = [hurtbox.get_rid()]
+
+	var space := get_world_2d().direct_space_state
+	var best: Hurtbox = null
+	var best_angle := deg_to_rad(tuning.aim_assist_degrees)
+	for result in space.intersect_shape(params, 16):
+		var hb := result.collider as Hurtbox
+		if hb == null or not hb.can_be_hit_by(TEAM):
+			continue
+		var to_target := hb.get_center() - hip.global_position
+		var angle := absf(aim.angle_to(to_target))
+		if angle <= best_angle and _line_of_sight(hb.get_center()):
+			best_angle = angle
+			best = hb
+	return best
+
+
+func _line_of_sight(to: Vector2) -> bool:
+	var query := PhysicsRayQueryParameters2D.create(hip.global_position, to, surface_cast.collision_mask)
+	return get_world_2d().direct_space_state.intersect_ray(query).is_empty()
+
+
+## Knockback and recoil follow your AIM, not the exact direction to the target:
+## the enemy flies where you kicked it, and you only pogo when you kicked downward.
+func _hit_target(target: Hurtbox) -> void:
+	var hit := HitInfo.create(self, TEAM, kick_aim, tuning.kick_knockback)
+	if not target.take_hit(hit):
+		return
+	_register_contact(KickKind.TARGET, target.get_center(), -kick_aim)
+	gain_footing(tuning.target_hit_footing)
+	if not is_on_floor():
+		_recoil_off_target(kick_aim)
+	Events.kick_hit.emit(target.owner, hit)
+
+
+## Kicking an enemy in the air pushes you off it, lighter than a wall.
+## Kicking down onto one is a pogo bounce.
+func _recoil_off_target(aim: Vector2) -> void:
+	if aim.y > 0.5:
+		velocity.y = -tuning.pogo_speed
+	else:
+		if absf(aim.x) > 0.2:
+			velocity.x = -signf(aim.x) * tuning.target_recoil.x
+		velocity.y = minf(velocity.y, -tuning.target_recoil.y)
+	_jump_cut_allowed = false
+
+
+# --- Getting hit --------------------------------------------------------------------
+
+func _on_hurt(hit: HitInfo) -> void:
+	die(hit)
+
+
+## One hit and you're dead (Katana Zero style). The Game autoload restarts the room.
+func die(hit: HitInfo) -> void:
+	if body_state == Body.DEAD:
+		return
+	body_state = Body.DEAD
+	_enter_legs(Legs.READY, 0)
+	hurtbox.active = false
+	var push_x := signf(hit.direction.x) if hit.direction.x != 0.0 else -float(facing)
+	velocity = Vector2(push_x * tuning.death_knockback, -tuning.death_knockback * 0.6)
+	died.emit(hit)
+	Events.player_died.emit(self, hit)
+
+
+func _dead_physics(delta: float) -> void:
+	if is_on_floor():
+		velocity.x = move_toward(velocity.x, 0.0, tuning.faceplant_friction * delta)
+	else:
+		velocity.y = minf(velocity.y + tuning.gravity * tuning.fall_gravity_mult * delta, tuning.max_fall_speed)
+	move_and_slide()
 
 
 # --- Footing -----------------------------------------------------------------------
@@ -339,15 +490,17 @@ func set_footing(value: int) -> void:
 	footing_changed.emit(footing, tuning.max_footing)
 
 
-## For later: kicking an enemy or a prop gives footing back (milestone 4).
+## Kicking an enemy or a prop gives footing back.
 func gain_footing(amount: int) -> void:
 	set_footing(footing + amount)
 
 
-## False while stumbling or lying on your face.
+## False while stumbling, rolling, lying on your face, or dead.
 func can_act() -> bool:
 	return body_state == Body.GROUNDED or body_state == Body.AIRBORNE
 
+func is_dead() -> bool:
+	return body_state == Body.DEAD
 
 func _register_contact(kind: KickKind, point: Vector2, normal: Vector2) -> void:
 	kick_result = kind
@@ -398,6 +551,10 @@ func _apply_horizontal(input_x: float, delta: float) -> void:
 	if body_state == Body.FACEPLANT:
 		# Sliding along on your face: no control, friction brings you to a stop.
 		velocity.x = move_toward(velocity.x, 0.0, tuning.faceplant_friction * delta)
+		return
+	if body_state == Body.ROLL:
+		# Rolling: no control, but you keep most of your momentum.
+		velocity.x = move_toward(velocity.x, 0.0, tuning.roll_friction * delta)
 		return
 	if body_state == Body.STUMBLE:
 		target *= tuning.stumble_speed_mult
@@ -464,15 +621,14 @@ func _update_body_state(was_on_floor: bool, fall_speed: float) -> void:
 		_set_airborne()
 		if was_on_floor:
 			coyote_timer = tuning.coyote_time
-	elif body_state == Body.STUMBLE or body_state == Body.FACEPLANT:
+	elif body_state in [Body.STUMBLE, Body.FACEPLANT, Body.ROLL]:
 		# Slid off a ledge while down: falling again (footing stays as it is).
 		_set_airborne()
 
 
 ## Touchdown: were your legs under you?
 func _land(fall_speed: float) -> void:
-	# Kicked at the floor just before touching down: bounce off it instead of landing.
-	# This is the "save a bad landing" move, with a window of startup + active frames.
+	# With footing: kicked at the floor just before touching down, so bounce off it.
 	if _kick_meets_floor_on_landing():
 		if legs_state == Legs.STARTUP:
 			_enter_legs(Legs.ACTIVE, tuning.kick_active_frames)
@@ -491,16 +647,20 @@ func _land(fall_speed: float) -> void:
 			_enter_down_state(Body.STUMBLE, tuning.stumble_time)
 		Landing.FACEPLANT:
 			_enter_down_state(Body.FACEPLANT, tuning.faceplant_time)
+		Landing.ROLL:
+			_register_contact(KickKind.FLOOR, global_position, Vector2.UP)
+			_enter_down_state(Body.ROLL, tuning.roll_time)
 	landed.emit(fall_speed, quality)
 
 
-## The landing rules, in order of severity:
-##   no footing left               → FACEPLANT
-##   a mid-air kick still going    → STUMBLE (legs are out, not under you)
-##   otherwise                     → CLEAN
+## The landing rules, in order:
+##   no footing, but a steep floor kick active right now  → ROLL (the save)
+##   no footing left                                      → FACEPLANT
+##   a mid-air kick still going                           → STUMBLE (legs are out, not under you)
+##   otherwise                                            → CLEAN
 func evaluate_landing() -> Landing:
 	if footing <= 0:
-		return Landing.FACEPLANT
+		return Landing.ROLL if _roll_save_ready() else Landing.FACEPLANT
 	if kick_from_air and legs_state != Legs.READY:
 		return Landing.STUMBLE
 	return Landing.CLEAN
@@ -511,7 +671,7 @@ func _enter_grounded() -> void:
 	set_footing(tuning.max_footing)
 
 
-## STUMBLE / FACEPLANT: the current kick is cancelled and the body is busy for a while.
+## STUMBLE / FACEPLANT / ROLL: the current kick is cancelled and the body is busy for a while.
 func _enter_down_state(state: Body, duration: float) -> void:
 	body_state = state
 	body_timer = duration
@@ -520,7 +680,7 @@ func _enter_down_state(state: Body, duration: float) -> void:
 
 
 func _update_recovery_states(delta: float) -> void:
-	if body_state != Body.STUMBLE and body_state != Body.FACEPLANT:
+	if not body_state in [Body.STUMBLE, Body.FACEPLANT, Body.ROLL]:
 		return
 	body_timer -= delta
 	if body_timer <= 0.0:
@@ -530,7 +690,7 @@ func _update_recovery_states(delta: float) -> void:
 			_set_airborne()
 
 
-## Progress through STUMBLE / FACEPLANT, 0 → 1. Used by the visuals (getting-up animation).
+## Progress through STUMBLE / FACEPLANT / ROLL, 0 → 1. Used by the visuals.
 func get_body_state_progress() -> float:
 	return clampf(1.0 - body_timer / body_state_length, 0.0, 1.0)
 

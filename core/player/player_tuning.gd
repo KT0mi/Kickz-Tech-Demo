@@ -62,8 +62,8 @@ extends Resource
 ## Distance from the hip the kick checks for surfaces (px). The cast shape adds its radius on top.
 @export var kick_reach: float = 16.0
 ## On the ground / in coyote time, a kick counts as "at the floor" when aim.y is at least this.
-## 0.35 is about 20° below horizontal.
-@export_range(0.0, 1.0) var floor_kick_min_aim_y: float = 0.35
+## 0.55 is about 33° below horizontal: low kicks at an enemy's legs stay attacks, not jumps.
+@export_range(0.0, 1.0) var floor_kick_min_aim_y: float = 0.55
 
 @export_group("Kick: floor (jump)")
 ## Upward speed of a floor kick. Jump height = speed² / (2 * gravity) → ~50 px.
@@ -92,9 +92,9 @@ extends Resource
 @export var air_kick_cost: int = 1
 ## A wall kick refills footing completely. This is the reward for reading the level.
 @export var wall_kick_restores: bool = true
-## An air kick that connects with the floor (kicking the ground just before landing) refills footing.
-## This is what lets you save a bad landing, if your timing is good.
-@export var floor_kick_restores: bool = true
+## An air kick that bounces off the floor (with footing left) refills footing.
+## Off by default: otherwise "kick, kick, bounce" chains forever near the ground.
+@export var floor_kick_restores: bool = false
 ## Frames the legs flail when you try to kick with no footing and nothing to push against.
 @export var flail_frames: int = 10
 
@@ -107,3 +107,35 @@ extends Resource
 @export var faceplant_time: float = 0.6
 ## How fast you stop sliding along the floor on your face (px/s²).
 @export var faceplant_friction: float = 500.0
+
+@export_group("Landing save (roll)")
+## With no footing left, a kick aimed at the floor that's ACTIVE at the moment you touch
+## down turns the faceplant into a roll. It's a save, not a boost: no bounce, no extra height.
+@export var roll_save_enabled: bool = true
+## How steeply you have to aim at the floor for the save (aim.y; 0.8 ≈ 53° below horizontal).
+@export_range(0.0, 1.0) var roll_save_min_aim_y: float = 0.8
+## Also count the kick's startup frames as part of the save window (wider window = easier).
+@export var roll_save_counts_startup: bool = false
+## How long the roll lasts (you can't act, but you keep your momentum).
+@export var roll_time: float = 0.3
+## Friction while rolling (px/s²). Low, so the roll carries you forward.
+@export var roll_friction: float = 250.0
+
+@export_group("Combat")
+## How hard a kick knocks an enemy back (px/s).
+@export var kick_knockback: float = 320.0
+## Footing gained when a kick hits an enemy or a prop.
+@export var target_hit_footing: int = 1
+## Push you get from kicking an enemy in the air: x = away from it, y = up.
+## Lighter than a wall kick: enemies aren't as solid as walls.
+@export var target_recoil: Vector2 = Vector2(120.0, 150.0)
+## Upward speed when you kick an enemy below you (a pogo bounce).
+@export var pogo_speed: float = 260.0
+## Aim assist: an enemy within reach and within this angle of your aim gets hit (degrees).
+@export_range(0.0, 45.0) var aim_assist_degrees: float = 15.0
+## Extra reach for hitting enemies, on top of kick_reach (px).
+@export var target_reach_bonus: float = 3.0
+
+@export_group("Death")
+## Knockback speed when you get hit.
+@export var death_knockback: float = 180.0

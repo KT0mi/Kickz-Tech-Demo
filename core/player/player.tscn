@@ -4,6 +4,7 @@
 [ext_resource type="Resource" uid="uid://dy1lr2g5p10y7" path="res://core/player/player_tuning.tres" id="2_h46vi"]
 [ext_resource type="Script" uid="uid://bxyi1qfd421ng" path="res://core/player/player_visual.gd" id="3_ll17t"]
 [ext_resource type="Script" uid="uid://cl56y4b8r8fwr" path="res://core/player/player_debug_draw.gd" id="4_qjudb"]
+[ext_resource type="Script" uid="uid://c1fdjqo408kyt" path="res://core/combat/hurtbox.gd" id="5_xttum"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bq184"]
 size = Vector2(10, 24)
@@ -11,9 +12,15 @@ size = Vector2(10, 24)
 [sub_resource type="CircleShape2D" id="CircleShape2D_xttum"]
 radius = 3.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1667360342]
+[sub_resource type="CircleShape2D" id="CircleShape2D_qjudb"]
+radius = 3.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xttum"]
+size = Vector2(10, 24)
+
+[node name="Player" type="CharacterBody2D" unique_id=1667360342 groups=["player"]]
 collision_layer = 4
-collision_mask = 3
+collision_mask = 19
 floor_snap_length = 4.0
 script = ExtResource("1_bq184")
 tuning = ExtResource("2_h46vi")
@@ -35,6 +42,24 @@ enabled = false
 shape = SubResource("CircleShape2D_xttum")
 target_position = Vector2(16, 0)
 collision_mask = 3
+
+[node name="HitCast" type="ShapeCast2D" parent="Hip" unique_id=326697194]
+enabled = false
+shape = SubResource("CircleShape2D_qjudb")
+target_position = Vector2(19, 0)
+collision_mask = 64
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1852071080]
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("5_xttum")
+team = &"player"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=680967224]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_xttum")
 
 [node name="DebugDraw" type="Node2D" parent="." unique_id=1478003066]
 script = ExtResource("4_qjudb")

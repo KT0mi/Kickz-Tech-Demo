@@ -70,6 +70,8 @@ func _process(delta: float) -> void:
 
 ## 0 = standing, 1 = flat on your face. Blends back to 0 while getting up.
 func _lying_amount() -> float:
+	if player.body_state == Player.Body.DEAD:
+		return 1.0
 	if player.body_state != Player.Body.FACEPLANT:
 		return 0.0
 	var t := player.get_body_state_progress()
@@ -88,6 +90,12 @@ func _pose() -> Array[Vector2]:
 		# Knees buckle, upper body pitches forward.
 		hip += Vector2(0.0, 2.0)
 		shoulder = hip + Vector2(4.0 * f, -6.5)
+	elif player.body_state == Player.Body.ROLL:
+		# Tucked into a ball, tumbling forward: the spine spins once over the roll.
+		var spin := player.get_body_state_progress() * TAU * f
+		var center := Vector2(0.0, -6.0)
+		hip = center + Vector2(0.0, 3.0).rotated(spin)
+		shoulder = center + Vector2(0.0, -4.0).rotated(spin)
 
 	var lying := _lying_amount()
 	if lying > 0.0:
@@ -109,6 +117,10 @@ func _update_feet(delta: float) -> void:
 		if lying > 0.5:
 			# Face down: legs trailing behind, one sticking up.
 			target = Vector2(-9.0 * f, 2.0) if i == 0 else Vector2(-7.0 * f, -2.0)
+		elif player.body_state == Player.Body.ROLL:
+			# Knees pulled in tight against the chest.
+			var spine_dir := (_pose()[1] - _pose()[0]).normalized()
+			target = spine_dir * 4.0 + spine_dir.orthogonal() * (2.0 + i) * f
 		elif player.body_state == Player.Body.STUMBLE:
 			# Feet wide, knees bent, trying to catch your balance.
 			target = Vector2((i * 2 - 1) * 4.0 * f, LEG_LENGTH - 3.0)
