@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://bwj6yc8rgv6nw"]
+
+[ext_resource type="Script" uid="uid://dwdhnsk6osg17" path="res://levels/block.gd" id="1_s7v03"]
+[ext_resource type="PackedScene" uid="uid://c5yhsba7qd4qj" path="res://core/player/player.tscn" id="2_v84g5"]
+[ext_resource type="PackedScene" uid="uid://hegqtnf48kry" path="res://enemies/grunt/grunt.tscn" id="3_s7v03"]
+[ext_resource type="Script" uid="uid://dpqegnr2d3b1f" path="res://core/camera_rig.gd" id="4_gsrqe"]
+[ext_resource type="PackedScene" uid="uid://c2udedwd42mg8" path="res://props/crate/crate.tscn" id="4_v84g5"]
+[ext_resource type="PackedScene" uid="uid://bgv1lb1s5kfic" path="res://core/ui/debug_overlay.tscn" id="5_fcpnw"]
+
+[node name="TestRoom" type="Node2D" unique_id=178112654]
+
+[node name="Geometry" type="Node2D" parent="." unique_id=1287397103]
+
+[node name="Floor" type="StaticBody2D" parent="Geometry" unique_id=1064048557]
+position = Vector2(-264, 256)
+script = ExtResource("1_s7v03")
+size = Vector2(760, 16)
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Floor5" type="StaticBody2D" parent="Geometry" unique_id=892889295]
+position = Vector2(-264, 0)
+script = ExtResource("1_s7v03")
+size = Vector2(760, 16)
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Floor2" type="StaticBody2D" parent="Geometry" unique_id=320802793]
+position = Vector2(-264, 192)
+script = ExtResource("1_s7v03")
+size = Vector2(696, 16)
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Floor3" type="StaticBody2D" parent="Geometry" unique_id=218192714]
+position = Vector2(-200, 128)
+script = ExtResource("1_s7v03")
+size = Vector2(696, 16)
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Floor4" type="StaticBody2D" parent="Geometry" unique_id=94517746]
+position = Vector2(-264, 64)
+script = ExtResource("1_s7v03")
+size = Vector2(696, 16)
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Wall_R" type="StaticBody2D" parent="Geometry" unique_id=1083762885]
+position = Vector2(496, 0)
+script = ExtResource("1_s7v03")
+size = Vector2(16, 272)
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Wall_L" type="StaticBody2D" parent="Geometry" unique_id=425358095]
+position = Vector2(-280, 0)
+script = ExtResource("1_s7v03")
+size = Vector2(16, 272)
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Player" parent="." unique_id=1667360342 instance=ExtResource("2_v84g5")]
+position = Vector2(104, 240)
+
+[node name="Enemies" type="Node2D" parent="." unique_id=385335013]
+
+[node name="Grunt" parent="Enemies" unique_id=1286693510 instance=ExtResource("3_s7v03")]
+position = Vector2(-232, 56)
+
+[node name="Grunt2" parent="Enemies" unique_id=1623839076 instance=ExtResource("3_s7v03")]
+position = Vector2(-104, 56)
+
+[node name="Grunt3" parent="Enemies" unique_id=1157445699 instance=ExtResource("3_s7v03")]
+position = Vector2(32, 56)
+
+[node name="Grunt4" parent="Enemies" unique_id=954009417 instance=ExtResource("3_s7v03")]
+position = Vector2(160, 56)
+
+[node name="Grunt5" parent="Enemies" unique_id=1706879112 instance=ExtResource("3_s7v03")]
+position = Vector2(288, 56)
+
+[node name="Grunt6" parent="Enemies" unique_id=1489989551 instance=ExtResource("3_s7v03")]
+position = Vector2(88, 120)
+
+[node name="Grunt7" parent="Enemies" unique_id=258290777 instance=ExtResource("3_s7v03")]
+position = Vector2(88, 184)
+
+[node name="Grunt8" parent="Enemies" unique_id=1943611389 instance=ExtResource("3_s7v03")]
+position = Vector2(-216, 248)
+
+[node name="Grunt9" parent="Enemies" unique_id=1844651179 instance=ExtResource("3_s7v03")]
+position = Vector2(448, 248)
+
+[node name="Props" type="Node2D" parent="." unique_id=1069785488]
+
+[node name="Crate" parent="Props" unique_id=279118050 instance=ExtResource("4_v84g5")]
+position = Vector2(-256, 192)
+
+[node name="Crate2" parent="Props" unique_id=1200715302 instance=ExtResource("4_v84g5")]
+position = Vector2(-240, 192)
+
+[node name="Crate3" parent="Props" unique_id=1752732043 instance=ExtResource("4_v84g5")]
+position = Vector2(-224, 192)
+
+[node name="Crate4" parent="Props" unique_id=893931693 instance=ExtResource("4_v84g5")]
+position = Vector2(-248, 176)
+
+[node name="Crate5" parent="Props" unique_id=767805192 instance=ExtResource("4_v84g5")]
+position = Vector2(-232, 176)
+
+[node name="Crate6" parent="Props" unique_id=1357827135 instance=ExtResource("4_v84g5")]
+position = Vector2(-240, 160)
+
+[node name="Crate7" parent="Props" unique_id=1282806821 instance=ExtResource("4_v84g5")]
+position = Vector2(-160, 64)
+
+[node name="Crate8" parent="Props" unique_id=1919492935 instance=ExtResource("4_v84g5")]
+position = Vector2(-128, 256)
+
+[node name="Crate9" parent="Props" unique_id=135551560 instance=ExtResource("4_v84g5")]
+position = Vector2(320, 256)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=158436201]
+script = ExtResource("4_gsrqe")
+target_path = NodePath("../Player")
+
+[node name="DebugOverlay" parent="." unique_id=249002312 instance=ExtResource("5_fcpnw")]

@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://c2udedwd42mg8"]
+
+[ext_resource type="Script" uid="uid://q4vrhs7baijr" path="res://props/crate/crate.gd" id="1_j7vaq"]
+[ext_resource type="Script" uid="uid://c1fdjqo408kyt" path="res://core/combat/hurtbox.gd" id="2_1673d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1673d"]
+size = Vector2(14, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1lore"]
+size = Vector2(16, 16)
+
+[node name="Crate" type="StaticBody2D" unique_id=279118050 groups=["props"]]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("1_j7vaq")
+metadata/_custom_type_script = "uid://q4vrhs7baijr"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1726129536]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_1673d")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1896141092]
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("2_1673d")
+team = &"prop"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=116096243]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_1lore")
