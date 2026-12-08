@@ -12,6 +12,9 @@ var direction: Vector2 = Vector2.RIGHT
 ## Knockback speed (px/s).
 var force: float = 0.0
 var damage: int = 1
+## Set by the receiver if it blocked the hit (e.g. a shield). The attacker checks
+## this after take_hit() to react: the player gets knocked back, a barrel bounces off.
+var blocked: bool = false
 
 
 static func create(p_source: Node, p_team: StringName, p_direction: Vector2, p_force: float, p_damage: int = 1) -> HitInfo:

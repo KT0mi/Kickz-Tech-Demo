@@ -1,0 +1,51 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://props/barrel/barrel.gd" id="1_barrel"]
+[ext_resource type="Script" path="res://core/combat/hurtbox.gd" id="2_hurtbox"]
+[ext_resource type="Script" path="res://core/combat/hitbox.gd" id="3_hitbox"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_barrel"]
+friction = 0.8
+bounce = 0.25
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(12, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(14, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_impact"]
+size = Vector2(16, 20)
+
+[node name="Barrel" type="RigidBody2D" groups=["props"]]
+collision_layer = 16
+collision_mask = 27
+mass = 2.0
+physics_material_override = SubResource("PhysicsMaterial_barrel")
+continuous_cd = 1
+linear_damp = 0.2
+angular_damp = 0.4
+gravity_scale = 0.6
+script = ExtResource("1_barrel")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("2_hurtbox")
+team = &"prop"
+gives_footing = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="ImpactHitbox" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 64
+script = ExtResource("3_hitbox")
+team = &"player"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ImpactHitbox"]
+shape = SubResource("RectangleShape2D_impact")

@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/block.gd" id="1_block"]
+[ext_resource type="PackedScene" path="res://core/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://enemies/grunt/grunt.tscn" id="3_grunt"]
+[ext_resource type="PackedScene" path="res://enemies/shield_grunt/shield_grunt.tscn" id="4_shield"]
+[ext_resource type="PackedScene" path="res://props/barrel/barrel.tscn" id="5_barrel"]
+[ext_resource type="PackedScene" path="res://props/crate/crate.tscn" id="6_crate"]
+[ext_resource type="Script" path="res://core/camera_rig.gd" id="7_cam"]
+[ext_resource type="PackedScene" path="res://core/ui/debug_overlay.tscn" id="8_overlay"]
+
+[node name="BarrelShieldRoom" type="Node2D"]
+
+[node name="Geometry" type="Node2D" parent="."]
+
+[node name="Floor" type="StaticBody2D" parent="Geometry"]
+position = Vector2(-240, 256)
+script = ExtResource("1_block")
+size = Vector2(800, 16)
+
+[node name="Ceiling" type="StaticBody2D" parent="Geometry"]
+position = Vector2(-240, 96)
+script = ExtResource("1_block")
+size = Vector2(800, 16)
+
+[node name="Wall_L" type="StaticBody2D" parent="Geometry"]
+position = Vector2(-256, 96)
+script = ExtResource("1_block")
+size = Vector2(16, 176)
+
+[node name="Wall_R" type="StaticBody2D" parent="Geometry"]
+position = Vector2(560, 96)
+script = ExtResource("1_block")
+size = Vector2(16, 176)
+
+[node name="Pillar" type="StaticBody2D" parent="Geometry"]
+position = Vector2(256, 160)
+script = ExtResource("1_block")
+size = Vector2(16, 56)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(-160, 240)
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="ShieldGrunt" parent="Enemies" instance=ExtResource("4_shield")]
+position = Vector2(-16, 256)
+
+[node name="ShieldGrunt2" parent="Enemies" instance=ExtResource("4_shield")]
+position = Vector2(224, 256)
+
+[node name="Grunt" parent="Enemies" instance=ExtResource("3_grunt")]
+position = Vector2(440, 256)
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="Barrel" parent="Props" instance=ExtResource("5_barrel")]
+position = Vector2(-112, 248)
+
+[node name="Barrel2" parent="Props" instance=ExtResource("5_barrel")]
+position = Vector2(120, 248)
+
+[node name="Barrel3" parent="Props" instance=ExtResource("5_barrel")]
+position = Vector2(320, 248)
+
+[node name="Crate" parent="Props" instance=ExtResource("6_crate")]
+position = Vector2(368, 256)
+
+[node name="Crate2" parent="Props" instance=ExtResource("6_crate")]
+position = Vector2(368, 240)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+script = ExtResource("7_cam")
+target_path = NodePath("../Player")
+
+[node name="DebugOverlay" parent="." instance=ExtResource("8_overlay")]

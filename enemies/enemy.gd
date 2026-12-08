@@ -58,6 +58,26 @@ func _think(_delta: float) -> void:
 	pass
 
 
+## Override to block some hits (a shield). A blocked hit does no damage, and the
+## attacker is told through hit.blocked.
+func _blocks_hit(_hit: HitInfo) -> bool:
+	return false
+
+
+## Override to react to a blocked hit.
+func _on_blocked(_hit: HitInfo) -> void:
+	pass
+
+
+## Where a hit came from, as -1 (left of this enemy) or +1 (right).
+## Uses the attacker's position, falling back to the hit direction.
+func hit_side(hit: HitInfo) -> int:
+	var src := hit.source as Node2D
+	if src and absf(src.global_position.x - global_position.x) > 1.0:
+		return 1 if src.global_position.x > global_position.x else -1
+	return -1 if hit.direction.x > 0.0 else 1
+
+
 ## Override to react to a hit that didn't kill (only happens when invulnerable).
 func _on_hit_survived(_hit: HitInfo) -> void:
 	pass
@@ -69,6 +89,10 @@ func _apply_gravity(delta: float) -> void:
 
 
 func _on_hit(hit: HitInfo) -> void:
+	if _blocks_hit(hit):
+		hit.blocked = true
+		_on_blocked(hit)
+		return
 	hits_taken += 1
 	hit_flash = 1.0
 	if invulnerable:
