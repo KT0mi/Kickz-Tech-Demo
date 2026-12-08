@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bgv1lb1s5kfic" path="res://core/ui/debug_overlay.tscn" id="4_hw6vf"]
 [ext_resource type="PackedScene" uid="uid://c2udedwd42mg8" path="res://props/crate/crate.tscn" id="4_np6ep"]
 [ext_resource type="PackedScene" uid="uid://tb7yjtd40epm" path="res://props/barrel/barrel.tscn" id="5_wyybw"]
+[ext_resource type="PackedScene" uid="uid://bpchncirq115m" path="res://props/bottle/bottle.tscn" id="6_y5wqh"]
 
 [node name="TestRoom" type="Node2D" unique_id=178112654]
 
@@ -329,6 +330,9 @@ position = Vector2(96, 256)
 
 [node name="Barrel" parent="Props" unique_id=1012392528 instance=ExtResource("5_wyybw")]
 position = Vector2(72, 184)
+
+[node name="Bottle" parent="Props" unique_id=670972655 instance=ExtResource("6_y5wqh")]
+position = Vector2(288, 256)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=158436201]
 script = ExtResource("3_hw6vf")

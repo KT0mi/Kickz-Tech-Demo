@@ -27,13 +27,13 @@ const COLOR_BAND := Color("042a1dff")
 const COLOR_ARMED := Color("8a591aff")
 
 ## Speed given by a kick (px/s), along the kick direction.
-@export var kick_speed: float = 300.0
+@export var kick_speed: float = 250.0
 ## Extra lift on every kick, so ground kicks arc instead of skidding (px/s).
 @export var kick_lift: float = 110.0
 ## Spin a kick gives (rad/s), in the direction of the kick. ~25 is about four
-## turns per second: a tumbling barrel, not a rolling one.
+## turns per second
 @export var kick_spin: float = 25.0
-## Armed while faster than this (px/s). Below it, it's just a barrel again.
+## Armed while faster than this (px/s).
 @export var lethal_speed: float = 120.0
 ## Stays armed this long after dropping below lethal_speed (s). Needed because the
 ## barrel's body bumps into a target (and bounces, losing speed) on the same frame
