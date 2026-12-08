@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://tb7yjtd40epm"]
+
+[ext_resource type="Script" uid="uid://ddo7snr1v3fsp" path="res://props/barrel/barrel.gd" id="1_mpenf"]
+[ext_resource type="Script" uid="uid://c1fdjqo408kyt" path="res://core/combat/hurtbox.gd" id="2_bkmwg"]
+[ext_resource type="Script" uid="uid://btwu1m7wollqb" path="res://core/combat/hitbox.gd" id="3_v4r8p"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_bkmwg"]
+friction = 0.8
+bounce = 0.25
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bkmwg"]
+size = Vector2(12, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v4r8p"]
+size = Vector2(14, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ur0bm"]
+size = Vector2(16, 20)
+
+[node name="Barrel" type="RigidBody2D" unique_id=1012392528]
+collision_layer = 16
+collision_mask = 27
+mass = 2.0
+physics_material_override = SubResource("PhysicsMaterial_bkmwg")
+gravity_scale = 0.6
+continuous_cd = 1
+linear_damp = 0.2
+angular_damp = 0.4
+script = ExtResource("1_mpenf")
+metadata/_custom_type_script = "uid://ddo7snr1v3fsp"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1349913076]
+shape = SubResource("RectangleShape2D_bkmwg")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1024518072]
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("2_bkmwg")
+metadata/_custom_type_script = "uid://c1fdjqo408kyt"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1270146]
+shape = SubResource("RectangleShape2D_v4r8p")
+
+[node name="ImpactHitbox" type="Area2D" parent="." unique_id=713694539]
+collision_layer = 32
+collision_mask = 64
+script = ExtResource("3_v4r8p")
+metadata/_custom_type_script = "uid://btwu1m7wollqb"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ImpactHitbox" unique_id=1325195325]
+shape = SubResource("RectangleShape2D_ur0bm")

@@ -48,8 +48,8 @@ func _physics_process(_delta: float) -> void:
 		return
 	for area in get_overlapping_areas():
 		var hurtbox := area as Hurtbox
-		if hurtbox == null or hurtbox in _already_hit:
-			continue
+		if hurtbox == null or hurtbox in _already_hit or hurtbox.owner == owner:
+			continue  # (never hit your own hurtbox: a barrel's hitbox overlaps its own)
 		var hit := HitInfo.create(owner, team, direction, force, damage)
 		if hurtbox.take_hit(hit):
 			_already_hit.append(hurtbox)

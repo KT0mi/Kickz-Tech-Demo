@@ -435,11 +435,27 @@ func _hit_target(target: Hurtbox) -> void:
 	if not target.take_hit(hit):
 		return
 	_register_contact(KickKind.TARGET, target.get_center(), -kick_aim)
-	gain_footing(tuning.target_hit_footing)
+	if hit.blocked:
+		_on_kick_blocked(target, hit)
+		return
+	if target.gives_footing:
+		gain_footing(tuning.target_hit_footing)
 	if not is_on_floor():
 		_recoil_off_target(kick_aim)
 	Events.kick_hit.emit(target.owner, hit)
 
+## Kicked a shield: it costs footing and knocks you off your feet, up and back.
+## Because you're sent into the air, the landing rules decide what happens next:
+## with no footing left you faceplant (or roll, if you save it).
+func _on_kick_blocked(blocker: Hurtbox, hit: HitInfo) -> void:
+	set_footing(footing - tuning.shield_block_footing_cost)
+	var away := -signf(kick_aim.x) if absf(kick_aim.x) > 0.1 else -float(facing)
+	velocity = Vector2(away * tuning.shield_block_knockback.x, -tuning.shield_block_knockback.y)
+	air_control_lock = tuning.shield_block_control_lock
+	coyote_timer = 0.0
+	_jump_cut_allowed = false
+	_set_airborne()
+	Events.kick_blocked.emit(blocker.owner, hit)
 
 ## Kicking an enemy in the air pushes you off it, lighter than a wall.
 ## Kicking down onto one is a pogo bounce.

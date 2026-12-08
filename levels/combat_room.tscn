@@ -3,9 +3,11 @@
 [ext_resource type="Script" uid="uid://dwdhnsk6osg17" path="res://levels/block.gd" id="1_s7v03"]
 [ext_resource type="PackedScene" uid="uid://c5yhsba7qd4qj" path="res://core/player/player.tscn" id="2_v84g5"]
 [ext_resource type="PackedScene" uid="uid://hegqtnf48kry" path="res://enemies/grunt/grunt.tscn" id="3_s7v03"]
+[ext_resource type="PackedScene" uid="uid://ne2gkjiv66jv" path="res://enemies/shield_grunt/shield_grunt.tscn" id="4_1wk2s"]
 [ext_resource type="Script" uid="uid://dpqegnr2d3b1f" path="res://core/camera_rig.gd" id="4_gsrqe"]
 [ext_resource type="PackedScene" uid="uid://c2udedwd42mg8" path="res://props/crate/crate.tscn" id="4_v84g5"]
 [ext_resource type="PackedScene" uid="uid://bgv1lb1s5kfic" path="res://core/ui/debug_overlay.tscn" id="5_fcpnw"]
+[ext_resource type="PackedScene" uid="uid://tb7yjtd40epm" path="res://props/barrel/barrel.tscn" id="6_gsrqe"]
 
 [node name="TestRoom" type="Node2D" unique_id=178112654]
 
@@ -79,11 +81,14 @@ position = Vector2(88, 120)
 [node name="Grunt7" parent="Enemies" unique_id=258290777 instance=ExtResource("3_s7v03")]
 position = Vector2(88, 184)
 
-[node name="Grunt8" parent="Enemies" unique_id=1943611389 instance=ExtResource("3_s7v03")]
-position = Vector2(-216, 248)
-
 [node name="Grunt9" parent="Enemies" unique_id=1844651179 instance=ExtResource("3_s7v03")]
 position = Vector2(448, 248)
+
+[node name="ShieldGrunt" parent="Enemies" unique_id=233140947 instance=ExtResource("4_1wk2s")]
+position = Vector2(-192, 248)
+
+[node name="ShieldGrunt2" parent="Enemies" unique_id=1082633942 instance=ExtResource("4_1wk2s")]
+position = Vector2(-72, 184)
 
 [node name="Props" type="Node2D" parent="." unique_id=1069785488]
 
@@ -111,8 +116,11 @@ position = Vector2(-160, 64)
 [node name="Crate8" parent="Props" unique_id=1919492935 instance=ExtResource("4_v84g5")]
 position = Vector2(-128, 256)
 
-[node name="Crate9" parent="Props" unique_id=135551560 instance=ExtResource("4_v84g5")]
-position = Vector2(320, 256)
+[node name="Barrel" parent="Props" unique_id=1012392528 instance=ExtResource("6_gsrqe")]
+position = Vector2(192, 184)
+
+[node name="Barrel2" parent="Props" unique_id=2008161906 instance=ExtResource("6_gsrqe")]
+position = Vector2(272, 248)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=158436201]
 script = ExtResource("4_gsrqe")

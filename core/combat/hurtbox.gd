@@ -15,6 +15,10 @@ signal hit_received(hit: HitInfo)
 @export var team: StringName = &"enemy"
 ## Turn off to make the owner temporarily (or permanently, once dead) unhittable.
 @export var active: bool = true
+## Does kicking this give the player footing back? Off for things you can kick
+## over and over (a barrel), so they can't be used to stay in the air forever.
+@export var gives_footing: bool = true
+
 
 
 func _ready() -> void:

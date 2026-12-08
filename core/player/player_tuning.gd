@@ -136,6 +136,14 @@ extends Resource
 ## Extra reach for hitting enemies, on top of kick_reach (px).
 @export var target_reach_bonus: float = 3.0
 
+@export_group("Shield block")
+## Footing lost when you kick a shield.
+@export var shield_block_footing_cost: int = 2
+## Knockback when a shield blocks you: x = away from it, y = up (off your feet).
+@export var shield_block_knockback: Vector2 = Vector2(150.0, 170.0)
+## Reduced air control after being blocked, so you can't steer straight back (s).
+@export var shield_block_control_lock: float = 0.25
+
 @export_group("Death")
 ## Knockback speed when you get hit.
 @export var death_knockback: float = 180.0

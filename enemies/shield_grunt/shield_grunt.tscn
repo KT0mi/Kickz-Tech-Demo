@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://ne2gkjiv66jv"]
+
+[ext_resource type="Script" uid="uid://poc5pmcoffwm" path="res://enemies/shield_grunt/shield_grunt.gd" id="1_bb60k"]
+[ext_resource type="Script" uid="uid://c1fdjqo408kyt" path="res://core/combat/hurtbox.gd" id="2_e14nw"]
+[ext_resource type="Script" uid="uid://btwu1m7wollqb" path="res://core/combat/hitbox.gd" id="2_tn3lm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e14nw"]
+size = Vector2(10, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_alhd2"]
+size = Vector2(12, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ntpmr"]
+size = Vector2(18, 16)
+
+[node name="ShieldGrunt" type="CharacterBody2D" unique_id=233140947]
+collision_layer = 8
+collision_mask = 19
+script = ExtResource("1_bb60k")
+metadata/_custom_type_script = "uid://poc5pmcoffwm"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=957730696]
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_e14nw")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=789975529]
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("2_e14nw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=197648757]
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_alhd2")
+
+[node name="AttackHitbox" type="Area2D" parent="." unique_id=575415134]
+position = Vector2(13, -14)
+collision_layer = 32
+collision_mask = 64
+script = ExtResource("2_tn3lm")
+metadata/_custom_type_script = "uid://btwu1m7wollqb"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox" unique_id=376796087]
+shape = SubResource("RectangleShape2D_ntpmr")
