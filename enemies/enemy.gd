@@ -19,9 +19,8 @@ extends CharacterBody2D
 ## after they've stood inside its body for a moment. Opt-in per enemy.
 ##
 ## Collision: body on "enemies" (layer 4), colliding with world, one_way and props
-## (crates). NOT physics_props (barrels) or bottles: enemies walk through those. The
-## player's body doesn't collide with enemies, so you pass through them (and the
-## shield grunt shoves you for it).
+## (crates, barrels; not bottles, which are on no layer). The player's body doesn't
+## collide with enemies, so you pass through them (and the shield grunt shoves you for it).
 
 signal died(hit: HitInfo)
 signal stunned(hit: HitInfo)

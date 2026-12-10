@@ -19,13 +19,8 @@ extends RigidBody2D
 ##   * The node rotates as it spins, and _draw() is in local space, so the drawing
 ##     rotate with it for free.
 ##
-## Collision: body on "physics_props" (layer 8), colliding with world, one_way,
-## props (crates) and other barrels. The player collides with it (stands on it), but
-## enemies don't: they walk through barrels, and a kicked barrel passes through
-## enemies, its hitbox doing the hitting. If enemy and barrel bodies collide, a
-## barrel blocks a chase, and a corpse launched into a barrel overlaps it, so the
-## physics engine shoves them apart with a huge push that can fling the barrel out
-## of the level.
+## Collision: body on "props" (layer 5), colliding with world, one_way, enemies
+## and props, so it bumps into enemy bodies and other barrels. The player stands on it.
 
 const COLOR_BODY := Color("32652fff")
 const COLOR_BAND := Color("042a1dff")

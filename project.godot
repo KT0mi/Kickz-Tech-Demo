@@ -114,7 +114,6 @@ debug_juice={
 2d_physics/layer_5="props"
 2d_physics/layer_6="hitbox"
 2d_physics/layer_7="hurtbox"
-2d_physics/layer_8="physics_props"
 
 [physics]
 

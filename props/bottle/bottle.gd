@@ -14,7 +14,7 @@ extends RigidBody2D
 ## Collision (set in the scene):
 ##   layer 0 (none): nothing collides with the bottle, so the player and enemies
 ##     walk straight through it. You kick it through its Hurtbox instead.
-##   mask world + one_way + props + physics_props: it bounces off the level,
+##   mask world + one_way + props: it bounces off the level,
 ##     crates and barrels, and smashes on them when armed.
 ##   The ImpactHitbox ignores team "prop": a bottle doesn't break crates or launch
 ##     barrels, it just smashes on them.
