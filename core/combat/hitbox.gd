@@ -14,6 +14,10 @@ signal hit_landed(hurtbox: Hurtbox, hit: HitInfo)
 @export var team: StringName = &"enemy"
 @export var force: float = 200.0
 @export var damage: int = 1
+## Above 0: hits stun for this long instead of hurting (see HitInfo.stun).
+@export var stun: float = 0.0
+## Hurtboxes of these teams are ignored (a bottle shouldn't smash crates).
+@export var ignore_teams: Array[StringName] = []
 
 ## Set by the owner every time it activates the hitbox.
 var direction: Vector2 = Vector2.RIGHT
@@ -50,7 +54,10 @@ func _physics_process(_delta: float) -> void:
 		var hurtbox := area as Hurtbox
 		if hurtbox == null or hurtbox in _already_hit or hurtbox.owner == owner:
 			continue  # (never hit your own hurtbox: a barrel's hitbox overlaps its own)
+		if hurtbox.team in ignore_teams:
+			continue
 		var hit := HitInfo.create(owner, team, direction, force, damage)
+		hit.stun = stun
 		if hurtbox.take_hit(hit):
 			_already_hit.append(hurtbox)
 			hit_landed.emit(hurtbox, hit)

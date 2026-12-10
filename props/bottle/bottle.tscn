@@ -8,15 +8,19 @@
 size = Vector2(4, 10)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_61f03"]
-size = Vector2(6, 12)
+size = Vector2(6, 14)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lglfx"]
-size = Vector2(5, 11)
+size = Vector2(6, 14)
 
 [node name="Bottle" type="RigidBody2D" unique_id=670972655]
-collision_layer = 16
+collision_layer = 0
 collision_mask = 3
+gravity_scale = 0.65
 script = ExtResource("1_558u7")
+kick_speed = 300.0
+kick_lift = 90.0
+debris_amount = 3
 metadata/_custom_type_script = "uid://bct501hxl6xut"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1432949886]
@@ -35,7 +39,7 @@ shape = SubResource("RectangleShape2D_61f03")
 
 [node name="ImpactHitbox" type="Area2D" parent="." unique_id=1785082672]
 collision_layer = 32
-collision_mask = 67
+collision_mask = 64
 script = ExtResource("2_lglfx")
 metadata/_custom_type_script = "uid://btwu1m7wollqb"
 

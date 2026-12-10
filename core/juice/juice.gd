@@ -77,6 +77,7 @@ func _ready() -> void:
 	Events.kick_blocked.connect(_on_kick_blocked)
 	Events.enemy_killed.connect(_on_enemy_killed)
 	Events.prop_destroyed.connect(_on_prop_destroyed)
+	Events.enemy_stunned.connect(_on_enemy_stunned)
 	Events.player_died.connect(_on_player_died)
 
 
@@ -297,11 +298,23 @@ func _on_enemy_killed(enemy: Node, hit: HitInfo) -> void:
 
 func _on_prop_destroyed(prop: Node, hit: HitInfo) -> void:
 	var at := _center_of(prop)
+	if prop is Bottle:
+		# A bottle smashing on a wall happens a lot: sound and a glint, no freeze.
+		flash(at, hit.direction, 0.5, Color("c8f7c5"))
+		Sfx.play(&"bottle_break", at)
+		return
 	hitstop(hitstop_prop)
 	shake(trauma_prop)
 	punch(hit.direction, punch_hit)
 	dust(at, hit.direction, 8, 1.5)
 	Sfx.play(&"crate_break", at)
+
+func _on_enemy_stunned(enemy: Node, hit: HitInfo) -> void:
+	var at := _center_of(enemy)
+	hitstop(hitstop_hit)
+	punch(hit.direction, punch_hit * 0.7)
+	sparks(at + Vector2(0.0, -8.0), Vector2.UP, Color("ffd166"), 6)
+	Sfx.play(&"enemy_stunned", at)
 
 
 func _on_player_died(player: Node, hit: HitInfo) -> void:

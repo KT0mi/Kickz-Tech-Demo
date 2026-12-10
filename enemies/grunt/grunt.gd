@@ -9,11 +9,13 @@ extends Enemy
 ##             the window where you kick first, jump over, or get out of the way
 ##   ATTACK  → lunges forward with its hitbox on
 ##   RECOVER → stands there, vulnerable: your punish window
+##   STUNNED → hit by a bottle: dazed, can't act (the Enemy base runs the timer).
+##             Comes out of it chasing you if it can see you
 ##
 ## It dies to one kick at any point. Recover is the "safe" time, windup is the
 ## risky-but-fast one.
 
-enum State { PATROL, ALERT, CHASE, WINDUP, ATTACK, RECOVER }
+enum State { PATROL, ALERT, CHASE, WINDUP, ATTACK, RECOVER, STUNNED }
 
 @export_group("Movement")
 @export var walk_speed: float = 35.0
@@ -121,6 +123,23 @@ func _think(delta: float) -> void:
 			velocity.x = move_toward(velocity.x, 0.0, 800.0 * delta)
 			if state_time >= recover_time:
 				_enter(State.CHASE)
+		
+		State.STUNNED:
+			pass  # never runs: the Enemy base skips _think while stunned
+
+
+func _on_stunned(_hit: HitInfo) -> void:
+	_enter(State.STUNNED)  # also switches the attack hitbox off
+
+
+func _on_stun_ended() -> void:
+	if can_see_player(sight_range, sight_height, sight_range):
+		_face_player(get_player())
+		_enter(State.CHASE)
+	else:
+		_home_x = global_position.x
+		_enter(State.PATROL)
+
 
 
 func _face_player(p: Player) -> void:
@@ -129,6 +148,8 @@ func _face_player(p: Player) -> void:
 
 
 func _on_died(_hit: HitInfo) -> void:
+	collision_layer = 0
+	collision_mask = 3
 	attack_hitbox.deactivate()
 
 
@@ -153,6 +174,8 @@ func _draw() -> void:
 				body = body.lerp(COLOR_WARN, 0.7)
 		State.ATTACK:
 			lean = 2.0 * f
+		State.STUNNED:
+			lean = sin(Time.get_ticks_msec() * 0.012) * 1.5  # wobbling on its feet
 
 	# Legs.
 	var step := sin(Time.get_ticks_msec() * 0.02) * 2.0 if absf(velocity.x) > 5.0 else 0.0
@@ -171,7 +194,10 @@ func _draw() -> void:
 			hand = shoulder + Vector2(12.0 * f, 1.0)
 	draw_line(shoulder, hand, head, 2.0)
 	draw_line(hand, hand + Vector2(5.0 * f, -1.0), COLOR_DARK, 2.0)
-
+	
+	if state == State.STUNNED:
+		draw_stun_stars(Vector2(lean * 1.3, -28))
+	
 	# "!" over the head when alerted / winding up.
 	if state == State.ALERT or state == State.WINDUP:
 		var top := Vector2(lean, -34)

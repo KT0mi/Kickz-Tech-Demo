@@ -27,7 +27,7 @@ const COLOR_BAND := Color("042a1dff")
 const COLOR_ARMED := Color("8a591aff")
 
 ## Speed given by a kick (px/s), along the kick direction.
-@export var kick_speed: float = 250.0
+@export var kick_speed: float = 200.0
 ## Extra lift on every kick, so ground kicks arc instead of skidding (px/s).
 @export var kick_lift: float = 110.0
 ## Spin a kick gives (rad/s), in the direction of the kick. ~25 is about four

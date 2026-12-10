@@ -6,9 +6,11 @@
 script = ExtResource("1_a2tel")
 sounds = Dictionary[StringName, AudioStream]({
 &"barrel_bounce": null,
+&"bottle_break": null,
 &"ceiling_kick": null,
 &"crate_break": null,
 &"enemy_attack": null,
+&"enemy_stunned": null,
 &"enemy_windup": null,
 &"faceplant": null,
 &"flail": null,
@@ -23,6 +25,7 @@ sounds = Dictionary[StringName, AudioStream]({
 &"player_death": null,
 &"roll": null,
 &"shield_block": null,
+&"shove": null,
 &"slowmo_in": null,
 &"slowmo_out": null,
 &"stumble": null,

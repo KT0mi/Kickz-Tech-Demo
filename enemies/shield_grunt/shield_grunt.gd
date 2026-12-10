@@ -12,12 +12,16 @@ extends Enemy
 ##   WINDUP  → shield lowered to swing: its front is OPEN. Kick it now
 ##   ATTACK  → lunges with a shield bash
 ##   RECOVER → shield back up, catching its breath
+##   PUSH    → you walked into it: it shoves you back out the way you came, off
+##             balance. You can't just walk past a shield; go over or around it
+##   STUNNED → hit by a bottle from behind (a bottle from the front just smashes on
+##             the shield): dazed, shield DOWN, so a kick from either side kills it
 ##
-## It dies to one kick from behind, or to any kick during WINDUP.
+## It dies to one kick from behind, or to any kick during WINDUP or STUNNED.
 ## If you stand in its face without attacking for `patience` seconds, it attacks
 ## on its own, so it can't be stalled forever.
 
-enum State { IDLE, GUARD, PUNISH, WINDUP, ATTACK, RECOVER }
+enum State { IDLE, GUARD, PUNISH, WINDUP, ATTACK, RECOVER, PUSH, STUNNED }
 
 @export_group("Senses")
 @export var sight_range: float = 160.0
@@ -47,6 +51,10 @@ enum State { IDLE, GUARD, PUNISH, WINDUP, ATTACK, RECOVER }
 @export var lunge_speed: float = 200.0
 @export var recover_time: float = 0.6
 
+@export_group("Push")
+## How long the shove animation holds before it goes back to what it was doing (s).
+@export var push_time: float = 0.3
+
 const COLOR_BODY := Color("5d6b8a")
 const COLOR_HEAD := Color("c9b8a6")
 const COLOR_DARK := Color("2e3447")
@@ -63,6 +71,8 @@ var _in_range_time: float = 0.0
 var _unseen_time: float = 0.0
 ## 1 right after blocking, fades out. Visuals flash the shield.
 var shield_flash: float = 0.0
+## What to go back to after a PUSH.
+var _state_after_push: State = State.GUARD
 
 
 func _enter(new_state: State) -> void:
@@ -81,9 +91,9 @@ func _enter(new_state: State) -> void:
 		attack_hitbox.deactivate()
 
 
-## Shield is up in every state except the windup (it lowers it to swing).
+## Shield is up in every state except the windup (lowered to swing) and stunned.
 func is_shield_up() -> bool:
-	return not dead and state != State.WINDUP
+	return not dead and state != State.WINDUP and state != State.STUNNED
 
 
 # --- Blocking -------------------------------------------------------------------------
@@ -108,6 +118,13 @@ func _think(delta: float) -> void:
 	var sees := can_see_player(sight_range, sight_height, sight_range)  # notices you behind it too
 	_unseen_time = 0.0 if sees else _unseen_time + delta
 	var player_gone := p == null or p.is_dead()
+	
+	# Walked into it? Shove you back out. Not while it's mid-attack.
+	if state in [State.IDLE, State.GUARD, State.PUNISH, State.RECOVER]:
+		var dir := try_shove(delta)
+		if dir != 0:
+			_push(dir)
+			return
 
 	match state:
 		State.IDLE:
@@ -152,6 +169,33 @@ func _think(delta: float) -> void:
 			velocity.x = move_toward(velocity.x, 0.0, 800.0 * delta)
 			if state_time >= recover_time:
 				_enter(State.GUARD)
+		
+		State.PUSH:
+			velocity.x = move_toward(velocity.x, 0.0, 800.0 * delta)
+			if state_time >= push_time:
+				_enter(_state_after_push)
+
+		State.STUNNED:
+			pass  # never runs: the Enemy base skips _think while stunned
+
+
+## The shove itself (Enemy.try_shove already pushed the player): turn to face where
+## you went, and play the shield thrust.
+func _push(dir: int) -> void:
+	_state_after_push = State.PUNISH if state == State.PUNISH else State.GUARD
+	facing = dir
+	shield_flash = 0.6
+	Sfx.play(&"shove", global_position)
+	_enter(State.PUSH)
+
+
+func _on_stunned(_hit: HitInfo) -> void:
+	shield_flash = 0.0
+	_enter(State.STUNNED)  # also switches the attack hitbox off
+
+
+func _on_stun_ended() -> void:
+	_enter(State.GUARD)  # shield back up, still facing the same way (slow to turn)
 
 
 func _guard(p: Player, delta: float) -> void:
@@ -211,6 +255,10 @@ func _draw() -> void:
 			body = body.lerp(COLOR_WARN, 0.7)
 	elif state == State.ATTACK:
 		lean = 3.0 * f
+	elif state == State.PUSH:
+		lean = (2.0 if state_time < push_time * 0.5 else 1.0) * f
+	elif state == State.STUNNED:
+		lean = sin(Time.get_ticks_msec() * 0.012) * 1.5
 
 	# Legs, body, head.
 	var step := sin(Time.get_ticks_msec() * 0.02) * 2.0 if absf(velocity.x) > 5.0 else 0.0
@@ -228,7 +276,12 @@ func _draw() -> void:
 		State.WINDUP:
 			shield_rect = Rect2(-9.0 * f - 1.5 + lean, -14, 3, 12)  # pulled back and down: front open
 		State.ATTACK:
-			shield_rect = Rect2(9.0 * f - 1.5 + lean, -21, 3, 16)   # bashing forward
+			shield_rect = Rect2(9.0 * f - 1.5 + lean, -21, 3, 16)   # bashing fowardr
+		State.PUSH:
+			var thrust := 3.0 if state_time < push_time * 0.5 else 1.0
+			shield_rect = Rect2((7.0 + thrust) * f - 1.5 + lean, -22, 3, 17)
+		State.STUNNED:
+			shield_rect = Rect2(4.0 * f - 1.5 + lean, -11, 3, 11)  # hanging low: guard down
 		_:
 			shield_rect = Rect2(7.0 * f - 1.5 + lean, -22, 3, 17)
 	draw_rect(shield_rect, shield_color)
@@ -241,6 +294,8 @@ func _draw() -> void:
 		draw_rect(Rect2(top.x - 1, top.y, 3, 1), COLOR_SHIELD_EDGE)
 		draw_rect(Rect2(top.x + 1, top.y + 1, 1, 2), COLOR_SHIELD_EDGE)
 		draw_rect(Rect2(top.x, top.y + 5, 1, 1), COLOR_SHIELD_EDGE)
+	if state == State.STUNNED:
+		draw_stun_stars(Vector2(lean * 1.3, -28))
 	# "!" during the windup: the opening.
 	if state == State.WINDUP:
 		var top := Vector2(lean, -34)

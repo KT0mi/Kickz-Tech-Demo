@@ -12,8 +12,22 @@ extends CharacterBody2D
 ##
 ## Collision: body on "enemies" (layer 4), colliding with world + one_way. The
 ## player's body doesn't collide with enemies, so you pass through them.
+## Stun (a bottle): stun(hit) starts a timer here, and the subclass is told through
+## _on_stunned(hit) / _on_stun_ended() so it can switch its own state machine into
+## and out of a STUNNED state. While stunned, _think isn't called: it can't act,
+## it just slides to a stop. A stunned enemy still dies to a kick.
+##
+## Shove (Katana Zero style): try_shove(delta) lets an enemy push the player away
+## after they've stood inside its body for a moment. Opt-in per enemy.
+##
+## Collision: body on "enemies" (layer 4), colliding with world, one_way and props
+## (crates). NOT physics_props (barrels) or bottles: enemies walk through those. The
+## player's body doesn't collide with enemies, so you pass through them (and the
+## shield grunt shoves you for it).
+
 
 signal died(hit: HitInfo)
+signal stunned(hit: HitInfo)
 
 const TEAM := &"enemy"
 
@@ -21,6 +35,18 @@ const TEAM := &"enemy"
 @export var max_fall_speed: float = 420.0
 ## Takes hits (flash, wobble) but never dies. For the training dummy.
 @export var invulnerable: bool = false
+
+@export_group("Stun")
+## Knocked back this fast (px/s) when stunned.
+@export var stun_knockback: float = 60.0
+@export var stun_friction: float = 300.0
+
+@export_group("Shove")
+## How long (s) the player has to stay inside this enemy's body before it shoves.
+## Short on purpose: running through still gets you shoved (crossing takes ~0.15 s).
+@export var shove_delay: float = 0.08
+## Overlap zone, measured between the two bodies' centres (px).
+@export var shove_reach: Vector2 = Vector2(12.0, 20.0)
 
 @onready var hurtbox: Hurtbox = $Hurtbox
 
@@ -36,6 +62,11 @@ var _corpse_spin_speed: float = 0.0
 
 var _player: Player
 
+## Time left stunned (s). Above 0 = stunned.
+var stun_left: float = 0.0
+## Time the player has been inside this enemy's body, and the side they came in from.
+var _overlap_time: float = 0.0
+var _overlap_side: int = 0
 
 func _ready() -> void:
 	hurtbox.team = TEAM
@@ -46,6 +77,14 @@ func _physics_process(delta: float) -> void:
 	hit_flash = move_toward(hit_flash, 0.0, delta * 6.0)
 	if dead:
 		_corpse_physics(delta)
+	elif stun_left > 0.0:
+		stun_left -= delta
+		velocity.x = move_toward(velocity.x, 0.0, stun_friction * delta)
+		_apply_gravity(delta)
+		move_and_slide()
+		if stun_left <= 0.0:
+			stun_left = 0.0
+			_on_stun_ended()
 	else:
 		_think(delta)
 		_apply_gravity(delta)
@@ -94,6 +133,9 @@ func _on_hit(hit: HitInfo) -> void:
 		return
 	hits_taken += 1
 	hit_flash = 1.0
+	if hit.stun > 0.0:
+		stun(hit)
+		return
 	if invulnerable:
 		_on_hit_survived(hit)
 		return
@@ -117,6 +159,32 @@ func die(hit: HitInfo) -> void:
 func _on_died(_hit: HitInfo) -> void:
 	pass
 
+## Stunned for hit.stun seconds (doesn't stack: the longer of the two wins).
+func stun(hit: HitInfo) -> void:
+	if dead:
+		return
+	stun_left = maxf(stun_left, hit.stun)
+	_overlap_time = 0.0
+	var push := signf(hit.direction.x) if absf(hit.direction.x) > 0.1 else -float(facing)
+	velocity.x = push * stun_knockback
+	_on_stunned(hit)
+	stunned.emit(hit)
+	Events.enemy_stunned.emit(self, hit)
+
+
+func is_stunned() -> bool:
+	return stun_left > 0.0
+
+
+## Override: enter your STUNNED state (switch off attack hitboxes, lower shields...).
+func _on_stunned(_hit: HitInfo) -> void:
+	pass
+
+
+## Override: leave your STUNNED state.
+func _on_stun_ended() -> void:
+	pass
+
 
 func _corpse_physics(delta: float) -> void:
 	_apply_gravity(delta)
@@ -136,6 +204,40 @@ func _corpse_physics(delta: float) -> void:
 
 
 # --- Helpers for subclasses -----------------------------------------------------------
+
+## Call every frame from the states where this enemy may shove. Returns the direction
+## to shove the player (+1 / -1) once they've been inside its body for shove_delay,
+## otherwise 0. The direction is the side they walked in from, so walking *through*
+## an enemy sends you back where you came from.
+func try_shove(delta: float) -> int:
+	var p := get_player()
+	if p == null or not p.can_act() or not p.is_on_floor():
+		_overlap_time = 0.0
+		return 0
+	var d := p.global_position - global_position
+	if absf(d.x) > shove_reach.x or absf(d.y) > shove_reach.y:
+		_overlap_time = 0.0
+		return 0
+	if _overlap_time == 0.0:
+		_overlap_side = 1 if d.x > 0.0 else -1
+		if absf(d.x) < 1.0:
+			_overlap_side = facing
+	_overlap_time += delta
+	if _overlap_time < shove_delay:
+		return 0
+	_overlap_time = 0.0
+	p.shove(_overlap_side)
+	return _overlap_side
+
+
+## Little stars circling over the head while stunned.
+func draw_stun_stars(head_top: Vector2, color: Color = Color("ffd166")) -> void:
+	var t := Time.get_ticks_msec() * 0.008
+	for i in 3:
+		var a := t + TAU * i / 3.0
+		var pos := head_top + Vector2(cos(a) * 5.0, sin(a) * 1.5 - 2.0)
+		draw_rect(Rect2(pos.round() - Vector2(0.5, 0.5), Vector2(1, 1)), color)
+
 
 func get_player() -> Player:
 	if not is_instance_valid(_player):

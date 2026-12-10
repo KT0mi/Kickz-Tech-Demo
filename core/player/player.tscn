@@ -34,6 +34,7 @@ shape = SubResource("RectangleShape2D_bq184")
 
 [node name="Visual" type="Node2D" parent="." unique_id=1823866557]
 script = ExtResource("3_ll17t")
+stride = 24.0
 metadata/_custom_type_script = "uid://bxyi1qfd421ng"
 
 [node name="Hip" type="Marker2D" parent="." unique_id=1110593362]

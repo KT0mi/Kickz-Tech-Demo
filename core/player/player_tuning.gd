@@ -144,6 +144,16 @@ extends Resource
 ## Reduced air control after being blocked, so you can't steer straight back (s).
 @export var shield_block_control_lock: float = 0.25
 
+@export_group("Shoved")
+## When an enemy shoves you (standing inside a shield grunt): pushed away along the floor.
+@export var shove_speed: float = 260.0
+## How fast the shove slide stops (px/s²). You have no control while sliding.
+@export var shove_friction: float = 650.0
+## false: the shove makes you stumble. true: it knocks you on your face (harsher).
+@export var shove_faceplants: bool = false
+@export var shove_stumble_time: float = 0.4
+@export var shove_faceplant_time: float = 0.55
+
 @export_group("Death")
 ## Knockback speed when you get hit.
 @export var death_knockback: float = 180.0
