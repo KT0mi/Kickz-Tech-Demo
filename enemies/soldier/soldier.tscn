@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://sw8ywymffbq2"]
+
+[ext_resource type="Script" uid="uid://cxvd6thvueemu" path="res://enemies/soldier/soldier.gd" id="1_ob5we"]
+[ext_resource type="Script" uid="uid://c1fdjqo408kyt" path="res://core/combat/hurtbox.gd" id="2_o5328"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o5328"]
+size = Vector2(10, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t33xm"]
+size = Vector2(12, 26)
+
+[node name="Soldier" type="CharacterBody2D" unique_id=1652554619 groups=["enemies"]]
+collision_layer = 8
+collision_mask = 19
+script = ExtResource("1_ob5we")
+metadata/_custom_type_script = "uid://cxvd6thvueemu"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1047302715]
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_o5328")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1394328885]
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("2_o5328")
+metadata/_custom_type_script = "uid://c1fdjqo408kyt"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1493817873]
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_t33xm")

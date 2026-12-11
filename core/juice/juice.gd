@@ -14,11 +14,18 @@ extends Node
 ## inspector. F5 turns everything off, to feel the difference.
 ##
 ## Time: Engine.time_scale scales every node's delta, physics included, so setting it
-## to 0 freezes the whole world in place without touching any gameplay script. The
-## catch is that this node can't measure time with delta any more (it's 0 too), so it
-## uses the real clock (Time.get_ticks_usec).
+## to (almost) 0 freezes the whole world in place without touching any gameplay script.
+## The catch is that this node can't measure time with delta any more (it's ~0 too), so
+## it uses the real clock (Time.get_ticks_usec).
 
 signal enabled_changed(is_enabled: bool)
+
+## Time scale during a hitstop. NOT 0: Godot keeps stepping physics while time is
+## "stopped", and a rigid body touching something (a barrel against an enemy) then gets
+## its push-apart divided by a 0 time step. That gives NaN, and the body teleports to
+## infinity (the barrel at 999999999). 1/10000 speed looks exactly as frozen, and the
+## maths stays finite. Measured: 51 of 60 barrels broke at 0, none at this value.
+const HITSTOP_TIME_SCALE := 0.0001
 
 @export var enabled: bool = true
 
@@ -30,6 +37,7 @@ signal enabled_changed(is_enabled: bool)
 @export var hitstop_prop: float = 0.045
 @export var hitstop_block: float = 0.12
 @export var hitstop_player_death: float = 0.16
+@export var hitstop_deflect: float = 0.07
 
 @export_group("Shake")
 @export var trauma_kill: float = 0.3
@@ -78,6 +86,9 @@ func _ready() -> void:
 	Events.enemy_killed.connect(_on_enemy_killed)
 	Events.prop_destroyed.connect(_on_prop_destroyed)
 	Events.enemy_stunned.connect(_on_enemy_stunned)
+	Events.bullet_deflected.connect(_on_bullet_deflected)
+	Events.bullet_impact.connect(_on_bullet_impact)
+	Events.enemy_fired.connect(_on_enemy_fired)
 	Events.player_died.connect(_on_player_died)
 
 
@@ -156,7 +167,7 @@ func _current_slow_factor() -> float:
 
 
 func _apply_time_scale() -> void:
-	var scale := 0.0 if _hitstop_left > 0.0 else _current_slow_factor()
+	var scale := HITSTOP_TIME_SCALE if _hitstop_left > 0.0 else _current_slow_factor()
 	scale *= debug_time_scale
 	if Engine.time_scale != scale:
 		Engine.time_scale = scale
@@ -315,6 +326,32 @@ func _on_enemy_stunned(enemy: Node, hit: HitInfo) -> void:
 	punch(hit.direction, punch_hit * 0.7)
 	sparks(at + Vector2(0.0, -8.0), Vector2.UP, Color("ffd166"), 6)
 	Sfx.play(&"enemy_stunned", at)
+
+## Deflecting a bullet is the coolest thing you can do: freeze, flash, push.
+func _on_bullet_deflected(bullet: Node, _by: Node) -> void:
+	var b := bullet as Bullet
+	var dir := b.velocity.normalized()
+	hitstop(hitstop_deflect)
+	punch(dir, punch_hit)
+	flash(b.global_position, dir, 0.9, Color("7fe8ff"))
+	sparks(b.global_position, dir, Color("7fe8ff"), 6)
+	Sfx.play(&"bullet_deflect", b.global_position)
+
+
+func _on_bullet_impact(_bullet: Node, at: Vector2, normal: Vector2, blocked: bool) -> void:
+	if blocked:
+		flash(at, normal, 0.5, block_spark_color)
+		sparks(at, normal, block_spark_color, 5)
+		Sfx.play(&"shield_block", at, -4.0)
+		return
+	if normal != Vector2.ZERO:  # a wall or a prop (a body hit has no normal: the kill handles it)
+		sparks(at, normal, spark_color, 3)
+		Sfx.play(&"bullet_impact", at, -6.0)
+
+
+func _on_enemy_fired(_enemy: Node, muzzle: Vector2, direction: Vector2) -> void:
+	flash(muzzle, direction, 0.4, Color("ffd166"))
+	shake(0.08)
 
 
 func _on_player_died(player: Node, hit: HitInfo) -> void:

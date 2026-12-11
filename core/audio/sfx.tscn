@@ -1,13 +1,18 @@
 [gd_scene format=3 uid="uid://bfds02v3kkllr"]
 
 [ext_resource type="Script" uid="uid://35pa8d2mhlpj" path="res://core/audio/sfx.gd" id="1_a2tel"]
+[ext_resource type="AudioStream" uid="uid://cjbidc3uatev1" path="res://assets/sfx/shove.wav" id="2_1l4cu"]
+[ext_resource type="AudioStream" uid="uid://bwn8c70dtyvs0" path="res://assets/sfx/jump.wav" id="2_8log6"]
+[ext_resource type="AudioStream" uid="uid://cg1byvdfo4pub" path="res://assets/sfx/hit_enemy.wav" id="3_6712d"]
 
 [node name="Sfx" type="Node" unique_id=1315397128]
 script = ExtResource("1_a2tel")
 sounds = Dictionary[StringName, AudioStream]({
 &"barrel_bounce": null,
 &"bottle_break": null,
-&"ceiling_kick": null,
+&"bullet_deflect": null,
+&"bullet_impact": null,
+&"ceiling_kick": ExtResource("2_8log6"),
 &"crate_break": null,
 &"enemy_attack": null,
 &"enemy_stunned": null,
@@ -15,9 +20,11 @@ sounds = Dictionary[StringName, AudioStream]({
 &"faceplant": null,
 &"flail": null,
 &"footstep": null,
-&"hit_enemy": null,
+&"gun_aim": null,
+&"gun_shot": null,
+&"hit_enemy": ExtResource("3_6712d"),
 &"hit_prop": null,
-&"jump": null,
+&"jump": ExtResource("2_8log6"),
 &"kick_barrel": null,
 &"kick_whoosh": null,
 &"land": null,
@@ -25,9 +32,9 @@ sounds = Dictionary[StringName, AudioStream]({
 &"player_death": null,
 &"roll": null,
 &"shield_block": null,
-&"shove": null,
+&"shove": ExtResource("2_1l4cu"),
 &"slowmo_in": null,
 &"slowmo_out": null,
 &"stumble": null,
-&"wall_kick": null
+&"wall_kick": ExtResource("2_8log6")
 })

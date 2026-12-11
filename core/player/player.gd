@@ -438,6 +438,16 @@ func find_target(aim: Vector2) -> Hurtbox:
 			best = hb
 	return best
 
+## True on the kick's active frames: what bullets check to see if they get deflected.
+func is_kick_active() -> bool:
+	return legs_state == Legs.ACTIVE and not is_dead()
+
+
+## The kicking leg as a line in world space, hip to the end of the kick's reach.
+func get_kick_segment() -> PackedVector2Array:
+	var from := hip.global_position
+	return PackedVector2Array([from, from + kick_aim * (tuning.kick_reach + tuning.target_reach_bonus)])
+
 
 func _line_of_sight(to: Vector2) -> bool:
 	var query := PhysicsRayQueryParameters2D.create(hip.global_position, to, surface_cast.collision_mask)

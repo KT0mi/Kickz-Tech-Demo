@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://ne2gkjiv66jv" path="res://enemies/shield_grunt/shield_grunt.tscn" id="4_1wk2s"]
 [ext_resource type="Script" uid="uid://dpqegnr2d3b1f" path="res://core/camera_rig.gd" id="4_gsrqe"]
 [ext_resource type="PackedScene" uid="uid://c2udedwd42mg8" path="res://props/crate/crate.tscn" id="4_v84g5"]
+[ext_resource type="PackedScene" uid="uid://sw8ywymffbq2" path="res://enemies/soldier/soldier.tscn" id="5_a8cv7"]
 [ext_resource type="PackedScene" uid="uid://bgv1lb1s5kfic" path="res://core/ui/debug_overlay.tscn" id="5_fcpnw"]
 [ext_resource type="PackedScene" uid="uid://tb7yjtd40epm" path="res://props/barrel/barrel.tscn" id="6_gsrqe"]
 
@@ -89,6 +90,9 @@ position = Vector2(-192, 248)
 
 [node name="ShieldGrunt2" parent="Enemies" unique_id=1082633942 instance=ExtResource("4_1wk2s")]
 position = Vector2(-72, 184)
+
+[node name="Soldier" parent="Enemies" unique_id=1652554619 instance=ExtResource("5_a8cv7")]
+position = Vector2(-64, 248)
 
 [node name="Props" type="Node2D" parent="." unique_id=1069785488]
 

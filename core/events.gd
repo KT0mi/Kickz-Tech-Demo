@@ -13,6 +13,12 @@ signal kick_blocked(blocker: Node, hit: HitInfo)
 ## Something with a Hurtbox was destroyed or killed.
 signal enemy_killed(enemy: Node, hit: HitInfo)
 signal prop_destroyed(prop: Node, hit: HitInfo)
+## The player's kick deflected a bullet (it now flies along the kick, on the player's team).
+signal bullet_deflected(bullet: Node, by: Node)
+## A bullet ended: on a wall/prop, on a hurtbox, or sparking off a shield (blocked).
+signal bullet_impact(bullet: Node, at: Vector2, normal: Vector2, blocked: bool)
+## An enemy fired (muzzle position and direction), for muzzle flashes and sounds.
+signal enemy_fired(enemy: Node, muzzle: Vector2, direction: Vector2)
 signal enemy_stunned(enemy: Node, hit: HitInfo)
 ## The player was hit and died.
 signal player_died(player: Node, hit: HitInfo)
