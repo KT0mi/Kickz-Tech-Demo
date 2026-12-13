@@ -334,6 +334,24 @@ position = Vector2(72, 184)
 [node name="Bottle" parent="Props" unique_id=670972655 instance=ExtResource("6_y5wqh")]
 position = Vector2(288, 256)
 
+[node name="Bottle2" parent="Props" unique_id=1465191063 instance=ExtResource("6_y5wqh")]
+position = Vector2(-200, 128)
+
+[node name="Bottle3" parent="Props" unique_id=1325540293 instance=ExtResource("6_y5wqh")]
+position = Vector2(-208, 128)
+
+[node name="Bottle4" parent="Props" unique_id=1144102804 instance=ExtResource("6_y5wqh")]
+position = Vector2(-136, 192)
+
+[node name="Bottle5" parent="Props" unique_id=1435809854 instance=ExtResource("6_y5wqh")]
+position = Vector2(408, 192)
+
+[node name="Bottle6" parent="Props" unique_id=1081154935 instance=ExtResource("6_y5wqh")]
+position = Vector2(152, 64)
+
+[node name="Bottle7" parent="Props" unique_id=799608217 instance=ExtResource("6_y5wqh")]
+position = Vector2(136, 64)
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=158436201]
 script = ExtResource("3_hw6vf")
 target_path = NodePath("../Player")
