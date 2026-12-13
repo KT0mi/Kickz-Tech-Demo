@@ -1,40 +1,55 @@
-[gd_scene format=3 uid="uid://bfds02v3kkllr"]
+[gd_scene format=4 uid="uid://bfds02v3kkllr"]
 
 [ext_resource type="Script" uid="uid://35pa8d2mhlpj" path="res://core/audio/sfx.gd" id="1_a2tel"]
-[ext_resource type="AudioStream" uid="uid://cjbidc3uatev1" path="res://assets/sfx/shove.wav" id="2_1l4cu"]
-[ext_resource type="AudioStream" uid="uid://bwn8c70dtyvs0" path="res://assets/sfx/jump.wav" id="2_8log6"]
-[ext_resource type="AudioStream" uid="uid://cg1byvdfo4pub" path="res://assets/sfx/hit_enemy.wav" id="3_6712d"]
+[ext_resource type="AudioStream" uid="uid://dhlkqb0j2uvjf" path="res://assets/sfx/barrel_bounce.wav" id="2_7u3ka"]
+[ext_resource type="AudioStream" uid="uid://belgtp6lt86or" path="res://assets/sfx/bottle_break.wav" id="3_u2iwp"]
+[ext_resource type="AudioStream" uid="uid://33hw0w5071wy" path="res://assets/sfx/deflect.wav" id="4_1eoup"]
+[ext_resource type="AudioStream" uid="uid://xm6bjvaeraay" path="res://assets/sfx/kick_idk.wav" id="5_s7jyb"]
+[ext_resource type="AudioStream" uid="uid://dse5vl4emyuem" path="res://assets/sfx/kick_barrel.wav" id="5_u2iwp"]
+[ext_resource type="AudioStream" uid="uid://bv0vja1on3ntg" path="res://assets/sfx/handle_gun.wav" id="6_7lpai"]
+[ext_resource type="AudioStream" uid="uid://xe22nppabdoj" path="res://assets/sfx/shoot.wav" id="6_c6mse"]
+[ext_resource type="AudioStream" uid="uid://vhhgfjy8e8w7" path="res://assets/sfx/crate_break.wav" id="6_ff7ws"]
+[ext_resource type="AudioStream" uid="uid://07uglowcq4rx" path="res://assets/sfx/step.wav" id="6_s7jyb"]
+[ext_resource type="AudioStream" uid="uid://da8nuuvlxtony" path="res://assets/sfx/alert.wav" id="7_y04ln"]
+[ext_resource type="AudioStream" uid="uid://2ttdjpnyd885" path="res://assets/sfx/enemy_hit.wav" id="8_7lpai"]
+[ext_resource type="AudioStream" uid="uid://ckp7ol2rmbsbc" path="res://assets/sfx/faceplant.wav" id="8_jrn3u"]
+[ext_resource type="AudioStream" uid="uid://btrmjurobh4j3" path="res://assets/sfx/jump.wav" id="9_s7jyb"]
+[ext_resource type="AudioStream" uid="uid://dniotspx375dy" path="res://assets/sfx/swoosh.wav" id="12_opgix"]
+
+[sub_resource type="AudioStreamWAV" id="AudioStreamWAV_7lpai"]
+data = PackedByteArray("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EEEEEBCAQCKARQCKEoAIooAAIogNtttttttttg220202m2m2CbabTbTbTaYNptptptNtNg0202m2m2m0DbTbTbTabaYNptptNtNtNg0202m2m2m2CbTbTbTbTbQNptptptptNg02020202m2CbababababQNtNtNtNtNpg2m2m2m2m2mDTbTbTbTbTYNNtNptpNNNgmmm002mmm0DTTaabTTTaYJptNNppptNA2mmm002mmmDTTTaabTTTYJptNNNpptNA02mmm002mmCbTTaaabTTYJNNNpNNNpNA02k0000000DTTTTTTTTTQNNNNNNNNNMg00mmmkmmmkCaaTLTSaaTINNJppMtNJpgky00mk0y00CaTTLTSaTTQwQQQCCB312BOppppbbZbLPvjqoAEAgEAXGggAEUUAAA22222222mmDabTTbTTbaYJtptNNtNNtgmmmm000002CaaaabTTTTQNppppptNNNA002mmmmm00DTTTTaaaaaYJpppppppppgmmmm000000DTTTTTTTTTQNNNNNNppppgmmmmmmmmmmCaaaaaaaaaYNNNNNNNNNNA0000000000DTTTTTTaaaYJpppppppppgmmmmmmmmmmCaaaaaaabTQNNNNNNNNNNA0000000000DTTTTTTTTTQNNNNNNNNNpAmmmkmmkmmkCaaSaaSaaTRAQQQbSEAAADIAAABABAHtK7ZJIIIAAAEYUAEUQEUUQhKKIRRCKIRRDbbbbbbbbbYUUUQEUUQEURCKIRRARRRAFFFEBFEIohENtttttttttgm22202222mDbabbbTbbTYNtNttpttptgm02020202mDabababTbTYNNptptptptA20202m2m2mDTbTbTababYJtptNtNtNpg2m2m0202m2CbaabaabaaZARMmyQSQSCUBIIIJBBmCZHslksMlhhhgP/bbXW222ywLFDDDDBDBAAENNAAgAIooCggAAAAAAgAAAQAACAAACAAABAAABAAAAgAAEAAAEAAACAAACAAAQAAAIAAAIAAAEAAAEAAAgAAACAAAQAAAQAAAIAAAIAAAEAAAEAAAgAAACAAAQAAAQAAAIAAAIAAAgQQQf0UAQCA222mmk000mKnooAAAogFEUUEUAgAEAAhAARRRQAACKC7bbbbTabaYNNptNptNtNgm02m02m2mmDaabaabbTTYNNNtNNpptNA022mm002mmCabTTaabTTQNNpppppNtNA00mmmmmk00DTTSaaaaaTQNNNNJpppppA00000mmmmmQEEEEEZAkggaiAQACAAQAEIIGMYJBBBBKEEEAgEEAggIkAkgkkEkEgSCSCSQSQSSAJIJJBJBJIIEgkkEkEIEkgCECSQQgSSCAQIJBCBBIIQAgkEIEEghAgCQQSSCCSQQBJIIJIJBBJIAgkgkEEkEggCSQQSQSCCSBBBJIIJIJBAEkggkkEEkEkBBH5KIIJBIHt0tlssssstmKCiCCCAQQSzRAABABABBGEAAAAAAAAAJJJJJJIsssgykkkkkkkikCSSSSSSKSSQJJJJFJJJJJAkkUkkkkkkiCSSRSSSKSSQIpJJFJJIpJAkUkkkUkkikCSRSSSKSRSQJJIpJFJJJFAkiikkUUkiiUEEEEEEEEEYrP0wSCSCSCVBBIIIIIIxDLOEAIooogAAYEgkggkEEghCCCCCCAQQCEIoIAIBABAAUUAigAEAAigG222222222CbbbbbabbbYNtNtttttNtg222022222mDbbbbabbbaYNttptttpttg0202020202DTbTbTbTbTYNNtNtNtNtNkBBBBBAIIOALkgggggEEEEwQQQQQQRlGTYIJBIIIIIPPoIEAgEAgEBCAQQQCCAQei+AAIABABABFBFFFAAIAAIHtttttttttgm222220222AQCsRAeSAyABlAGUAZQBlPj2DKTxuCgsDTbbbTbabaYNptptptpttA2020202020DbaaabababYJttNNNtNtNg022mmm002mCbTTTaabTTQNpptNNppptA02mm0002mmDTTaabTTTaYJtNNppptNNgmm0002k02kDTTTTTTTTSQNNpNNNJNNJlHTRBBIIIJBHMsssslksMMz+AAQQQQCCBqIBRAKIAAKD6TKKSSSSKQJFJIpJIpJFAkikkUkikkUBSRSSKKRSSIIpFJIopFJIgikUkiikUUiCKRRSKKRRSIIpFFFIopFFAiikUUiikUUCKKRRSKKRRQIopFFIoopFAUiikUUiikUBSKKRRRSKKQFFIopFFIopAUUUiikUUiiMEEEEAggbMMGyiGGCCGCCDIIIIBBBBGgH8hAAIoABFEUUAAEUUUUUQ2222202mm2DTaabbTTaaYNNNNpptNNpgmmmmmmm000DTTTTaaaaaYJpptNNNNNNA2mmmmmmmm0DTTTTTSaaTQNJppNMtpJpA0mkmk0mkmkDLSZaTLSZaQMtJlpJNJJpAk0kmki0kWkCSSSSSZZSSINJFpItJFpJCF4KIIBBBBBFEEAggEAggEgQR6CiQSQQxlTDDBJJJJBD1tuststiigKGWGGWGGmGAIIaYIBBAIaAgApoogAAAACAAEUAAAEUAAAARQAAAQAAAIAABAAAIAAAgAAEAAAigKCACACARRQBBAIBAIAIBAAEAgAgEAEAgACAQCACAQABAIAIBABAIAAgEAEAgAgEQRQQQAAQAQCHNMAgEEAggEMYUUEAAggEBBBEAIIIBBBDOFEAAABFFEEUUUAAAAAAAAAAACAAAAAAAAAAAAIoooCiigAAAAAAAAAAAQAAAAAAAAAAABFFFEEUUAAAAAAAAAAAARRRRRRBAAAAAAAAAAAAEUUUUUUAAAAAAAAAAAABFFFFFFAAAAAAAAAAAAAigKKKKKAAAAAEEEAgg9FEAAAkoIEkIIEhACSCSCECCF/DLJRKCKJRJIEkhBBBAgkkgSCQSCCQQQSAIAIBAABAAA=")
+format = 3
 
 [node name="Sfx" type="Node" unique_id=1315397128]
 script = ExtResource("1_a2tel")
 sounds = Dictionary[StringName, AudioStream]({
-&"barrel_bounce": null,
-&"bottle_break": null,
-&"bullet_deflect": null,
+&"barrel_bounce": ExtResource("2_7u3ka"),
+&"bottle_break": ExtResource("3_u2iwp"),
+&"bullet_deflect": ExtResource("4_1eoup"),
 &"bullet_impact": null,
-&"ceiling_kick": ExtResource("2_8log6"),
-&"crate_break": null,
+&"ceiling_kick": ExtResource("5_s7jyb"),
+&"crate_break": ExtResource("6_ff7ws"),
 &"enemy_attack": null,
 &"enemy_stunned": null,
-&"enemy_windup": null,
-&"faceplant": null,
+&"enemy_windup": ExtResource("7_y04ln"),
+&"faceplant": ExtResource("8_jrn3u"),
 &"flail": null,
-&"footstep": null,
-&"gun_aim": null,
-&"gun_shot": null,
-&"hit_enemy": ExtResource("3_6712d"),
+&"footstep": ExtResource("6_s7jyb"),
+&"gun_aim": ExtResource("6_7lpai"),
+&"gun_shot": ExtResource("6_c6mse"),
+&"hit_enemy": ExtResource("8_7lpai"),
 &"hit_prop": null,
-&"jump": ExtResource("2_8log6"),
-&"kick_barrel": null,
-&"kick_whoosh": null,
+&"jump": ExtResource("9_s7jyb"),
+&"kick_barrel": ExtResource("5_u2iwp"),
+&"kick_whoosh": ExtResource("12_opgix"),
 &"land": null,
 &"land_hard": null,
 &"player_death": null,
 &"roll": null,
 &"shield_block": null,
-&"shove": ExtResource("2_1l4cu"),
+&"shove": SubResource("AudioStreamWAV_7lpai"),
 &"slowmo_in": null,
 &"slowmo_out": null,
 &"stumble": null,
-&"wall_kick": ExtResource("2_8log6")
+&"wall_kick": ExtResource("5_s7jyb")
 })

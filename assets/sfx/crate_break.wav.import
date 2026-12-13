@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://cjbidc3uatev1"
-path="res://.godot/imported/shove.wav-518a6a7859d5bd94999750c850af0dd8.sample"
+uid="uid://vhhgfjy8e8w7"
+path="res://.godot/imported/crate_break.wav-e50c33e19139fa3f0099e97f427b7c8b.sample"
 
 [deps]
 
-source_file="res://assets/sfx/shove.wav"
-dest_files=["res://.godot/imported/shove.wav-518a6a7859d5bd94999750c850af0dd8.sample"]
+source_file="res://assets/sfx/crate_break.wav"
+dest_files=["res://.godot/imported/crate_break.wav-e50c33e19139fa3f0099e97f427b7c8b.sample"]
 
 [params]
 

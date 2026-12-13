@@ -1,0 +1,164 @@
+[gd_scene format=3 uid="uid://drooxt2dpl3jm"]
+
+[ext_resource type="Script" uid="uid://dwdhnsk6osg17" path="res://levels/block.gd" id="1_pqn2y"]
+[ext_resource type="PackedScene" uid="uid://c5yhsba7qd4qj" path="res://core/player/player.tscn" id="2_k6qd6"]
+[ext_resource type="PackedScene" uid="uid://sw8ywymffbq2" path="res://enemies/soldier/soldier.tscn" id="3_k6qd6"]
+[ext_resource type="PackedScene" uid="uid://ne2gkjiv66jv" path="res://enemies/shield_grunt/shield_grunt.tscn" id="4_aeopc"]
+[ext_resource type="PackedScene" uid="uid://c2udedwd42mg8" path="res://props/crate/crate.tscn" id="4_ic2hg"]
+[ext_resource type="PackedScene" uid="uid://hegqtnf48kry" path="res://enemies/grunt/grunt.tscn" id="5_ic2hg"]
+[ext_resource type="PackedScene" uid="uid://tb7yjtd40epm" path="res://props/barrel/barrel.tscn" id="5_s625w"]
+[ext_resource type="PackedScene" uid="uid://bpchncirq115m" path="res://props/bottle/bottle.tscn" id="6_nnv0f"]
+[ext_resource type="Script" uid="uid://dpqegnr2d3b1f" path="res://core/camera_rig.gd" id="7_uh4ls"]
+[ext_resource type="PackedScene" uid="uid://bgv1lb1s5kfic" path="res://core/ui/debug_overlay.tscn" id="8_ws12p"]
+
+[node name="TestRoom" type="Node2D" unique_id=178112654]
+
+[node name="Geometry" type="Node2D" parent="." unique_id=1287397103]
+
+[node name="Floor" type="StaticBody2D" parent="Geometry" unique_id=1064048557]
+position = Vector2(-264, 248)
+script = ExtResource("1_pqn2y")
+size = Vector2(816, 16)
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Block" type="StaticBody2D" parent="Geometry" unique_id=1221776701]
+position = Vector2(208, 200)
+script = ExtResource("1_pqn2y")
+size = Vector2(288, 16)
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Block2" type="StaticBody2D" parent="Geometry" unique_id=24020751]
+position = Vector2(272, 152)
+script = ExtResource("1_pqn2y")
+size = Vector2(224, 16)
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Wall_left" type="StaticBody2D" parent="Geometry" unique_id=2072196643]
+position = Vector2(536, 64)
+script = ExtResource("1_pqn2y")
+size = Vector2(16, 200)
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Wall_left3" type="StaticBody2D" parent="Geometry" unique_id=1386109683]
+position = Vector2(496, 96)
+script = ExtResource("1_pqn2y")
+size = Vector2(16, 120)
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Wall_left4" type="StaticBody2D" parent="Geometry" unique_id=226551490]
+position = Vector2(-184, 64)
+script = ExtResource("1_pqn2y")
+size = Vector2(16, 200)
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Wall_left5" type="StaticBody2D" parent="Geometry" unique_id=1123918080]
+position = Vector2(-128, 136)
+script = ExtResource("1_pqn2y")
+size = Vector2(16, 72)
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Block3" type="StaticBody2D" parent="Geometry" unique_id=1713622072]
+position = Vector2(8, 144)
+script = ExtResource("1_pqn2y")
+size = Vector2(32, 8)
+metadata/_custom_type_script = "uid://dwdhnsk6osg17"
+
+[node name="Player" parent="." unique_id=1667360342 instance=ExtResource("2_k6qd6")]
+position = Vector2(192, 248)
+
+[node name="Enemies" type="Node2D" parent="." unique_id=385335013]
+
+[node name="Soldier" parent="Enemies" unique_id=1652554619 instance=ExtResource("3_k6qd6")]
+position = Vector2(520, 248)
+
+[node name="Soldier3" parent="Enemies" unique_id=1322188578 instance=ExtResource("3_k6qd6")]
+position = Vector2(528, 248)
+
+[node name="Soldier2" parent="Enemies" unique_id=910352153 instance=ExtResource("3_k6qd6")]
+position = Vector2(24, 136)
+
+[node name="ShieldGrunt" parent="Enemies" unique_id=233140947 instance=ExtResource("4_aeopc")]
+position = Vector2(336, 248)
+
+[node name="Grunt" parent="Enemies" unique_id=1286693510 instance=ExtResource("5_ic2hg")]
+position = Vector2(424, 248)
+
+[node name="Grunt2" parent="Enemies" unique_id=161487780 instance=ExtResource("5_ic2hg")]
+position = Vector2(456, 192)
+
+[node name="Grunt3" parent="Enemies" unique_id=1676647960 instance=ExtResource("5_ic2hg")]
+position = Vector2(384, 192)
+
+[node name="Props" type="Node2D" parent="." unique_id=1677220652]
+
+[node name="Barrel" parent="Props" unique_id=1012392528 instance=ExtResource("5_s625w")]
+position = Vector2(504, 88)
+
+[node name="Crate" parent="Props" unique_id=279118050 instance=ExtResource("4_ic2hg")]
+position = Vector2(480, 152)
+
+[node name="Crate2" parent="Props" unique_id=1056086072 instance=ExtResource("4_ic2hg")]
+position = Vector2(464, 152)
+
+[node name="Crate3" parent="Props" unique_id=365451362 instance=ExtResource("4_ic2hg")]
+position = Vector2(448, 152)
+
+[node name="Crate4" parent="Props" unique_id=214016257 instance=ExtResource("4_ic2hg")]
+position = Vector2(464, 136)
+
+[node name="Crate5" parent="Props" unique_id=213897344 instance=ExtResource("4_ic2hg")]
+position = Vector2(480, 136)
+
+[node name="Crate6" parent="Props" unique_id=642751389 instance=ExtResource("4_ic2hg")]
+position = Vector2(480, 120)
+
+[node name="Crate7" parent="Props" unique_id=1845411728 instance=ExtResource("4_ic2hg")]
+position = Vector2(240, 200)
+
+[node name="Crate15" parent="Props" unique_id=1663686047 instance=ExtResource("4_ic2hg")]
+position = Vector2(504, 248)
+
+[node name="Crate8" parent="Props" unique_id=1227354613 instance=ExtResource("4_ic2hg")]
+position = Vector2(0, 248)
+
+[node name="Crate9" parent="Props" unique_id=1271030559 instance=ExtResource("4_ic2hg")]
+position = Vector2(16, 248)
+
+[node name="Crate13" parent="Props" unique_id=755882016 instance=ExtResource("4_ic2hg")]
+position = Vector2(-56, 160)
+
+[node name="Crate10" parent="Props" unique_id=835833756 instance=ExtResource("4_ic2hg")]
+position = Vector2(-16, 248)
+
+[node name="Crate11" parent="Props" unique_id=21125048 instance=ExtResource("4_ic2hg")]
+position = Vector2(-8, 232)
+
+[node name="Crate12" parent="Props" unique_id=775634595 instance=ExtResource("4_ic2hg")]
+position = Vector2(8, 232)
+
+[node name="Bottle" parent="Props" unique_id=670972655 instance=ExtResource("6_nnv0f")]
+position = Vector2(200, 248)
+
+[node name="Bottle7" parent="Props" unique_id=1653001057 instance=ExtResource("6_nnv0f")]
+position = Vector2(240, 184)
+
+[node name="Bottle2" parent="Props" unique_id=957752176 instance=ExtResource("6_nnv0f")]
+position = Vector2(208, 248)
+
+[node name="Bottle3" parent="Props" unique_id=1813892645 instance=ExtResource("6_nnv0f")]
+position = Vector2(216, 248)
+
+[node name="Bottle4" parent="Props" unique_id=543561428 instance=ExtResource("6_nnv0f")]
+position = Vector2(424, 200)
+
+[node name="Bottle5" parent="Props" unique_id=2042043043 instance=ExtResource("6_nnv0f")]
+position = Vector2(416, 200)
+
+[node name="Bottle6" parent="Props" unique_id=560694761 instance=ExtResource("6_nnv0f")]
+position = Vector2(328, 152)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=158436201]
+script = ExtResource("7_uh4ls")
+target_path = NodePath("../Player")
+
+[node name="DebugOverlay" parent="." unique_id=249002312 instance=ExtResource("8_ws12p")]

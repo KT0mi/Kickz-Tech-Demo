@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://cg1byvdfo4pub"
-path="res://.godot/imported/hit_enemy.wav-b8dfaea3f2c9af77ac74d10802a29a99.sample"
+uid="uid://da8nuuvlxtony"
+path="res://.godot/imported/alert.wav-3dd697df27fe09f6592f29b818e2bebf.sample"
 
 [deps]
 
-source_file="res://assets/sfx/hit_enemy.wav"
-dest_files=["res://.godot/imported/hit_enemy.wav-b8dfaea3f2c9af77ac74d10802a29a99.sample"]
+source_file="res://assets/sfx/alert.wav"
+dest_files=["res://.godot/imported/alert.wav-3dd697df27fe09f6592f29b818e2bebf.sample"]
 
 [params]
 

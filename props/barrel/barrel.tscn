@@ -17,7 +17,7 @@ size = Vector2(14, 18)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ur0bm"]
 size = Vector2(16, 20)
 
-[node name="Barrel" type="RigidBody2D" unique_id=1012392528]
+[node name="Barrel" type="RigidBody2D" unique_id=1012392528 groups=["props"]]
 collision_layer = 16
 collision_mask = 27
 mass = 2.0
