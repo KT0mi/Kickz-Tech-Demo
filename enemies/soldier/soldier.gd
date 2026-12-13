@@ -122,7 +122,7 @@ func _think(delta: float) -> void:
 					return
 				_unseen_time = 0.0
 				_face(p)
-				aim_dir = _aim_at(p.global_position + Vector2(0.0, -12.0))
+				aim_dir = _aim_at(p.hurtbox.get_center())
 			_update_laser()
 			if state_time >= aim_time + lock_time:
 				_enter(State.FIRE)

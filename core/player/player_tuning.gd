@@ -60,7 +60,7 @@ extends Resource
 
 @export_group("Kick: reach")
 ## Distance from the hip the kick checks for surfaces (px). The cast shape adds its radius on top.
-@export var kick_reach: float = 16.0
+@export var kick_reach: float = 21.0
 ## On the ground / in coyote time, a kick counts as "at the floor" when aim.y is at least this.
 ## 0.55 is about 33° below horizontal: low kicks at an enemy's legs stay attacks, not jumps.
 @export_range(0.0, 1.0) var floor_kick_min_aim_y: float = 0.55

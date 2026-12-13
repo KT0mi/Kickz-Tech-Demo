@@ -33,7 +33,22 @@ var _trail_left: float = 0.0
 var _spawn_timer: float = 0.0
 
 
+## Draws everything in one flat colour (the modulate), keeping only the texture's
+## alpha: sprites come out as solid silhouettes, like the lines.
+const SILHOUETTE_SHADER := """
+shader_type canvas_item;
+varying vec4 tint;
+void vertex() { tint = COLOR; }
+void fragment() { COLOR = vec4(tint.rgb, tint.a * texture(TEXTURE, UV).a); }
+"""
+
+
 func _ready() -> void:
+	var shader := Shader.new()
+	shader.code = SILHOUETTE_SHADER
+	var mat := ShaderMaterial.new()
+	mat.shader = shader
+	material = mat
 	top_level = true
 	z_index = -1
 	global_position = Vector2.ZERO
@@ -70,5 +85,7 @@ func _draw() -> void:
 		var c := Color(color, start_alpha * k * k)
 		for l in g.shape.lines:
 			draw_line(l[0], l[1], c, l[2])
-		for corners in g.shape.boxes:
-			draw_colored_polygon(corners, c)
+		for sp in g.shape.sprites:
+			draw_set_transform_matrix(sp[2])
+			draw_texture_rect_region(sp[0], Rect2(-(sp[3] as Vector2), (sp[1] as Rect2).size), sp[1], c)
+		draw_set_transform_matrix(Transform2D.IDENTITY)
