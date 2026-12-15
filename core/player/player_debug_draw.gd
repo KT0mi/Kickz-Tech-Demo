@@ -60,4 +60,4 @@ func _draw() -> void:
 		draw_rect(Rect2(p - Vector2.ONE, Vector2(2, 2)), Color(1, 0.3, 0.3))
 
 	# Velocity (scaled down).
-	draw_line(player.global_position + Vector2(0, -12), player.global_position + Vector2(0, -12) + player.velocity * 0.1, Color(0.5, 1, 0.5, 0.7), 1.0)
+	draw_line(player.global_position + Vector2(0, -18), player.global_position + Vector2(0, -18) + player.velocity * 0.1, Color(0.5, 1, 0.5, 0.7), 1.0)

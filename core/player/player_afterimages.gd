@@ -22,8 +22,8 @@ extends Node2D
 @export var lifetime: float = 0.18
 ## Seconds between ghosts.
 @export var interval: float = 0.03
-## Always trail above this speed (px/s), sideways or upward. Running is 140, a jump 300.
-@export var speed_threshold: float = 330.0
+## Always trail above this speed (px/s), sideways or upward. Running is 240, a jump 450.
+@export var speed_threshold: float = 495.0
 
 @onready var player: Player = owner as Player
 @onready var visual: PlayerVisual = owner.get_node("Visual") as PlayerVisual

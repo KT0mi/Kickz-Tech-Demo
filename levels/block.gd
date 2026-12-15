@@ -8,7 +8,7 @@ extends StaticBody2D
 ## The origin is the top-left corner. The collision shape is built in code and isn't
 ## saved into the scene, so `size` is the only thing to edit.
 
-@export var size: Vector2 = Vector2(64, 16):
+@export var size: Vector2 = Vector2(96, 24):
 	set(value):
 		size = value.max(Vector2.ONE)
 		_rebuild()

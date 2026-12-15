@@ -324,7 +324,7 @@ func _on_enemy_stunned(enemy: Node, hit: HitInfo) -> void:
 	var at := _center_of(enemy)
 	hitstop(hitstop_hit)
 	punch(hit.direction, punch_hit * 0.7)
-	sparks(at + Vector2(0.0, -8.0), Vector2.UP, Color("ffd166"), 6)
+	sparks(at + Vector2(0.0, -12.0), Vector2.UP, Color("ffd166"), 6)
 	Sfx.play(&"enemy_stunned", at)
 
 ## Deflecting a bullet is the coolest thing you can do: freeze, flash, push.
@@ -355,7 +355,7 @@ func _on_enemy_fired(_enemy: Node, muzzle: Vector2, direction: Vector2) -> void:
 
 
 func _on_player_died(player: Node, hit: HitInfo) -> void:
-	var at := (player as Node2D).global_position + Vector2(0.0, -12.0)
+	var at := (player as Node2D).global_position + Vector2(0.0, -18.0)
 	hitstop(hitstop_player_death)
 	shake(trauma_player_death)
 	flash(at, hit.direction, 1.4, Color("ff6b6b"))

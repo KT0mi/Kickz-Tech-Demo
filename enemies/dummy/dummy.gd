@@ -29,8 +29,8 @@ func _think(delta: float) -> void:
 
 func _draw() -> void:
 	var bag := COLOR_BAG.lerp(Color.WHITE, hit_flash)
-	draw_rect(Rect2(-1, -6, 2, 6), COLOR_POST)
-	draw_set_transform(Vector2(0, -6), _tilt)
-	draw_rect(Rect2(-5, -18, 10, 18), bag)
-	draw_rect(Rect2(-5, -12, 10, 1), COLOR_POST)
+	draw_rect(Rect2(-1, -9, 3, 9), COLOR_POST)
+	draw_set_transform(Vector2(0, -9), _tilt)
+	draw_rect(Rect2(-7, -27, 14, 27), bag)
+	draw_rect(Rect2(-7, -18, 14, 2), COLOR_POST)
 	draw_set_transform(Vector2.ZERO, 0.0)

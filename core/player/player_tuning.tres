@@ -4,8 +4,8 @@
 
 [resource]
 script = ExtResource("1_2hl44")
-run_speed = 160.0
-ground_accel = 1100.0
+run_speed = 240.0
+ground_accel = 1650.0
 wallkick_aim_influence = 0.3
-ceiling_kick_speed = 220.0
+ceiling_kick_speed = 330.0
 metadata/_custom_type_script = "uid://5661cid0myb4"

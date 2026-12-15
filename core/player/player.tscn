@@ -9,48 +9,48 @@
 [ext_resource type="Script" uid="uid://cu5i5o6jkduak" path="res://core/player/player_feedback.gd" id="7_krwir"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bq184"]
-size = Vector2(10, 24)
+size = Vector2(18, 36)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xttum"]
-radius = 3.0
+radius = 4.5
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qjudb"]
-radius = 3.0
+radius = 4.5
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xttum"]
-size = Vector2(10, 24)
+size = Vector2(14, 34)
 
 [node name="Player" type="CharacterBody2D" unique_id=1667360342 groups=["player"]]
 collision_layer = 4
 collision_mask = 19
-floor_snap_length = 4.0
+floor_snap_length = 6.0
 script = ExtResource("1_bq184")
 tuning = ExtResource("2_h46vi")
 metadata/_custom_type_script = "uid://csxubb8t4sxsr"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=330248188]
-position = Vector2(0, -12)
+position = Vector2(0, -18)
 shape = SubResource("RectangleShape2D_bq184")
 
 [node name="Visual" type="Node2D" parent="." unique_id=1823866557]
 script = ExtResource("3_ll17t")
-stride = 30.0
-step_height = 6.0
+stride = 45.0
+step_height = 9.0
 metadata/_custom_type_script = "uid://bxyi1qfd421ng"
 
 [node name="Hip" type="Marker2D" parent="." unique_id=1110593362]
-position = Vector2(0, -11)
+position = Vector2(0, -17)
 
 [node name="SurfaceCast" type="ShapeCast2D" parent="Hip" unique_id=884610974]
 enabled = false
 shape = SubResource("CircleShape2D_xttum")
-target_position = Vector2(16, 0)
+target_position = Vector2(24, 0)
 collision_mask = 3
 
 [node name="HitCast" type="ShapeCast2D" parent="Hip" unique_id=326697194]
 enabled = false
 shape = SubResource("CircleShape2D_qjudb")
-target_position = Vector2(19, 0)
+target_position = Vector2(28.5, 0)
 collision_mask = 64
 collide_with_areas = true
 collide_with_bodies = false
@@ -62,7 +62,7 @@ script = ExtResource("5_xttum")
 team = &"player"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=680967224]
-position = Vector2(0, -12)
+position = Vector2(0, -17)
 shape = SubResource("RectangleShape2D_xttum")
 
 [node name="DebugDraw" type="Node2D" parent="." unique_id=1478003066]

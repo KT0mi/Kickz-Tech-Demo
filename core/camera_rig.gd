@@ -23,7 +23,7 @@ extends Camera2D
 @export var mouse_lookahead: float = 0.2
 @export var max_lookahead: float = 48.0
 ## Keep the target a bit below the screen centre (you need to see what's above and ahead).
-@export var vertical_offset: float = -24.0
+@export var vertical_offset: float = -36.0
 
 @export_group("Shake")
 ## Biggest shake offset (px) at full trauma.

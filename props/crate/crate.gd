@@ -17,7 +17,7 @@ const COLOR_EDGE := Color("5b4329")
 @onready var hurtbox: Hurtbox = $Hurtbox
 
 var _broken: bool = false
-var _size := Vector2(14, 14)
+var _size := Vector2(22, 22)
 
 
 func _ready() -> void:

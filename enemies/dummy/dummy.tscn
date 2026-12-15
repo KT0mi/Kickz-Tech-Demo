@@ -4,10 +4,10 @@
 [ext_resource type="Script" uid="uid://c1fdjqo408kyt" path="res://core/combat/hurtbox.gd" id="2_ppmjh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ppmjh"]
-size = Vector2(10, 24)
+size = Vector2(14, 36)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oopmi"]
-size = Vector2(10, 24)
+size = Vector2(14, 36)
 
 [node name="Dummy" type="CharacterBody2D" unique_id=1372195211 groups=["enemies"]]
 collision_layer = 8
@@ -16,7 +16,7 @@ script = ExtResource("1_e2r6x")
 metadata/_custom_type_script = "uid://cu3xd15w86sy6"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=475520754]
-position = Vector2(0, -12)
+position = Vector2(0, -18)
 shape = SubResource("RectangleShape2D_ppmjh")
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=907143010]
@@ -25,5 +25,5 @@ collision_mask = 0
 script = ExtResource("2_ppmjh")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1724373866]
-position = Vector2(0, -12)
+position = Vector2(0, -18)
 shape = SubResource("RectangleShape2D_oopmi")

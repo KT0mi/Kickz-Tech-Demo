@@ -2,7 +2,7 @@ class_name Bullet
 extends Node2D
 ## A fast, tiny projectile. Spawned by Bullet.fire(); a soldier's pistol uses it.
 ##
-## Movement: no physics body. A bullet at 450 px/s moves ~8 px per frame, more than
+## Movement: no physics body. A bullet at 675 px/s moves ~11 px per frame, more than
 ## a thin wall or a hurtbox edge, so a moving collider could pass straight through
 ## things ("tunnelling"). Instead, every frame it casts a ray along the stretch it's
 ## about to travel and stops at the first thing on it.
@@ -34,8 +34,8 @@ const COLOR_PLAYER_TRAIL := Color("7fe8ff")
 @export var deflect_speed_mult: float = 1.3
 ## How close (px) to the kicking leg a bullet must pass to be deflected. Generous on
 ## purpose: the leg is only a line, and the bullet moves ~8 px a frame.
-@export var deflect_radius: float = 6.0
-## Trail length, as seconds of travel (0.025 s at 450 px/s = 11 px).
+@export var deflect_radius: float = 9.0
+## Trail length, as seconds of travel (0.025 s at 675 px/s = 17 px).
 @export var trail_time: float = 0.025
 ## Freed after this long, wherever it is (s).
 @export var max_lifetime: float = 3.0
@@ -44,7 +44,7 @@ var velocity: Vector2 = Vector2.ZERO
 var team: StringName = &"enemy"
 ## Who fired it (or who deflected it): HitInfo.source of its hit.
 var source: Node
-var force: float = 160.0
+var force: float = 240.0
 var deflected: bool = false
 
 var _age: float = 0.0

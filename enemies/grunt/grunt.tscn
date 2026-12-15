@@ -5,13 +5,13 @@
 [ext_resource type="Script" uid="uid://btwu1m7wollqb" path="res://core/combat/hitbox.gd" id="3_1vx8w"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5hmfs"]
-size = Vector2(10, 26)
+size = Vector2(14, 40)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1hklx"]
-size = Vector2(12, 26)
+size = Vector2(18, 40)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1vx8w"]
-size = Vector2(16, 14)
+size = Vector2(24, 21)
 
 [node name="Grunt" type="CharacterBody2D" unique_id=1286693510 groups=["enemies"]]
 collision_layer = 8
@@ -20,7 +20,7 @@ script = ExtResource("1_5hmfs")
 metadata/_custom_type_script = "uid://wck0ax3xiy64"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=850117155]
-position = Vector2(0, -13)
+position = Vector2(0, -20)
 shape = SubResource("RectangleShape2D_5hmfs")
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=1296994650]
@@ -30,11 +30,11 @@ script = ExtResource("2_1hklx")
 metadata/_custom_type_script = "uid://c1fdjqo408kyt"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1507675236]
-position = Vector2(0, -13)
+position = Vector2(0, -20)
 shape = SubResource("RectangleShape2D_1hklx")
 
 [node name="AttackHitbox" type="Area2D" parent="." unique_id=82587498]
-position = Vector2(12, -14)
+position = Vector2(18, -21)
 collision_layer = 32
 collision_mask = 64
 script = ExtResource("3_1vx8w")

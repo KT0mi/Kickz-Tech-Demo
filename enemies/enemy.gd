@@ -31,22 +31,22 @@ signal stunned(hit: HitInfo)
 
 const TEAM := &"enemy"
 
-@export var gravity: float = 900.0
-@export var max_fall_speed: float = 420.0
+@export var gravity: float = 1350.0
+@export var max_fall_speed: float = 630.0
 ## Takes hits (flash, wobble) but never dies. For the training dummy.
 @export var invulnerable: bool = false
 
 @export_group("Stun")
 ## Knocked back this fast (px/s) when stunned.
-@export var stun_knockback: float = 60.0
-@export var stun_friction: float = 300.0
+@export var stun_knockback: float = 90.0
+@export var stun_friction: float = 450.0
 
 @export_group("Shove")
 ## How long (s) the player has to stay inside this enemy's body before it shoves.
 ## Short on purpose: running through still gets you shoved (crossing takes ~0.15 s).
 @export var shove_delay: float = 0.08
 ## Overlap zone, measured between the two bodies' centres (px).
-@export var shove_reach: Vector2 = Vector2(12.0, 20.0)
+@export var shove_reach: Vector2 = Vector2(18.0, 30.0)
 
 @onready var hurtbox: Hurtbox = $Hurtbox
 
@@ -148,7 +148,7 @@ func die(hit: HitInfo) -> void:
 	dead = true
 	hurtbox.active = false
 	# Kicked bodies fly: along the kick, with some lift so they arc.
-	velocity = hit.direction * hit.force + Vector2(0.0, -120.0)
+	velocity = hit.direction * hit.force + Vector2(0.0, -180.0)
 	_corpse_spin_speed = signf(hit.direction.x if hit.direction.x != 0.0 else 1.0) * 14.0
 	_on_died(hit)
 	died.emit(hit)
@@ -194,7 +194,7 @@ func _corpse_physics(delta: float) -> void:
 		velocity.x = -vx_before * 0.4  # bounce off walls
 		_corpse_spin_speed *= -0.6
 	if is_on_floor():
-		velocity.x = move_toward(velocity.x, 0.0, 500.0 * delta)
+		velocity.x = move_toward(velocity.x, 0.0, 750.0 * delta)
 		_corpse_spin_speed = move_toward(_corpse_spin_speed, 0.0, 60.0 * delta)
 		# Settle lying flat (±90°).
 		var flat := PI * 0.5 * signf(corpse_angle if corpse_angle != 0.0 else 1.0)
@@ -235,7 +235,7 @@ func draw_stun_stars(head_top: Vector2, color: Color = Color("ffd166")) -> void:
 	var t := Time.get_ticks_msec() * 0.008
 	for i in 3:
 		var a := t + TAU * i / 3.0
-		var pos := head_top + Vector2(cos(a) * 5.0, sin(a) * 1.5 - 2.0)
+		var pos := head_top + Vector2(cos(a) * 7.5, sin(a) * 2.0 - 3.0)
 		draw_rect(Rect2(pos.round() - Vector2(0.5, 0.5), Vector2(1, 1)), color)
 
 
@@ -247,7 +247,7 @@ func get_player() -> Player:
 
 ## Can this enemy see the player? In range, roughly at its height, in front of it
 ## (or very close behind), and no wall in between.
-func can_see_player(sight_range: float, sight_height: float, back_range: float = 20.0) -> bool:
+func can_see_player(sight_range: float, sight_height: float, back_range: float = 30.0) -> bool:
 	var p := get_player()
 	if p == null or p.is_dead():
 		return false
@@ -257,15 +257,15 @@ func can_see_player(sight_range: float, sight_height: float, back_range: float =
 	var in_front := signf(to.x) == float(facing) or to.x == 0.0
 	if not in_front and absf(to.x) > back_range:
 		return false
-	var eye := global_position + Vector2(0.0, -18.0)
-	var query := PhysicsRayQueryParameters2D.create(eye, p.global_position + Vector2(0.0, -12.0), 1)
+	var eye := global_position + Vector2(0.0, -27.0)
+	var query := PhysicsRayQueryParameters2D.create(eye, p.global_position + Vector2(0.0, -18.0), 1)
 	return get_world_2d().direct_space_state.intersect_ray(query).is_empty()
 
 
 ## Is there floor just ahead of this enemy's feet? (Don't walk off ledges.)
-func has_floor_ahead(distance: float = 8.0) -> bool:
-	var from := global_position + Vector2(facing * distance, -4.0)
-	var query := PhysicsRayQueryParameters2D.create(from, from + Vector2(0.0, 14.0), 3)
+func has_floor_ahead(distance: float = 12.0) -> bool:
+	var from := global_position + Vector2(facing * distance, -6.0)
+	var query := PhysicsRayQueryParameters2D.create(from, from + Vector2(0.0, 21.0), 3)
 	return not get_world_2d().direct_space_state.intersect_ray(query).is_empty()
 
 
@@ -275,7 +275,7 @@ func draw_body_rect(rect: Rect2, color: Color) -> void:
 	if corpse_angle == 0.0:
 		draw_rect(rect, color)
 		return
-	var pivot := Vector2(0.0, -6.0)
+	var pivot := Vector2(0.0, -9.0)
 	draw_set_transform(pivot, corpse_angle)
 	draw_rect(Rect2(rect.position - pivot, rect.size), color)
 	draw_set_transform(Vector2.ZERO, 0.0)

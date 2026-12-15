@@ -9,13 +9,13 @@ friction = 0.8
 bounce = 0.25
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bkmwg"]
-size = Vector2(12, 16)
+size = Vector2(18, 24)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v4r8p"]
-size = Vector2(14, 18)
+size = Vector2(20, 27)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ur0bm"]
-size = Vector2(16, 20)
+size = Vector2(24, 30)
 
 [node name="Barrel" type="RigidBody2D" unique_id=1012392528 groups=["props"]]
 collision_layer = 16

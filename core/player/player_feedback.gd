@@ -16,21 +16,21 @@ extends Node
 @export var jump_stretch: Vector2 = Vector2(0.75, 1.3)
 @export var land_squash: Vector2 = Vector2(1.3, 0.75)
 ## Landings slower than this (px/s) don't squash: stepping off a crate isn't an event.
-@export var land_squash_min_speed: float = 120.0
+@export var land_squash_min_speed: float = 180.0
 @export var faceplant_squash: Vector2 = Vector2(1.4, 0.65)
 @export var wall_kick_squash: Vector2 = Vector2(0.7, 1.25)
 @export var ceiling_kick_squash: Vector2 = Vector2(1.25, 0.75)
 
 @export_group("Landing")
 ## A landing faster than this is "hard": bigger dust, heavier sound, a little shake.
-## A normal jump lands at ~390 px/s and the fall speed caps at 420: only real drops count.
-@export var hard_landing_speed: float = 400.0
+## A normal jump lands at ~585 px/s and the fall speed caps at 630: only real drops count.
+@export var hard_landing_speed: float = 600.0
 @export var hard_landing_trauma: float = 0.12
 @export var faceplant_trauma: float = 0.25
 
 @export_group("Run")
 ## Distance (px) between footstep sounds.
-@export var step_distance: float = 11.0
+@export var step_distance: float = 16.5
 ## A puff of dust every this many steps (0 = never).
 @export var dust_every_steps: int = 2
 
@@ -64,7 +64,7 @@ func _physics_process(delta: float) -> void:
 ## Footsteps from distance travelled, not time: they stay in sync with the legs at
 ## any speed.
 func _footsteps(delta: float) -> void:
-	if player.body_state != Player.Body.GROUNDED or absf(player.velocity.x) < 20.0:
+	if player.body_state != Player.Body.GROUNDED or absf(player.velocity.x) < 30.0:
 		_step_travel = 0.0
 		return
 	_step_travel += absf(player.velocity.x) * delta

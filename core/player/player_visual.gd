@@ -22,8 +22,8 @@ extends Node2D
 ##     PlayerAfterimages can copy the exact silhouette of this frame.
 
 
-const THIGH := 6.0
-const SHIN := 6.0
+const THIGH := 9.0
+const SHIN := 9.0
 const LEG_LENGTH := THIGH + SHIN
 
 const COLOR_BODY := Color("e8e4dc")
@@ -51,7 +51,7 @@ const COLOR_SPENT := Color("e0434d")
 @onready var player: Player = owner as Player
 
 ## Smoothed foot positions, relative to the hip.
-var _feet: Array[Vector2] = [Vector2(-2, LEG_LENGTH - 1), Vector2(2, LEG_LENGTH - 1)]
+var _feet: Array[Vector2] = [Vector2(-3, LEG_LENGTH - 1.5), Vector2(3, LEG_LENGTH - 1.5)]
 var _run_phase: float = 0.0
 var _pip_alpha: float = 0.0
 var _pip_flash: float = 0.0
@@ -146,24 +146,24 @@ func _lying_amount() -> float:
 func _pose() -> Array[Vector2]:
 	var f := float(player.facing)
 	var hip := player.hip.position
-	var lean := clampf(player.velocity.x / 140.0, -1.0, 1.0) * 1.5
-	var shoulder := hip + Vector2(lean, -8.0)
+	var lean := clampf(player.velocity.x / 210.0, -1.0, 1.0) * 2.0
+	var shoulder := hip + Vector2(lean, -12.0)
 
 	if player.body_state == Player.Body.STUMBLE:
 		# Knees buckle, upper body pitches forward.
-		hip += Vector2(0.0, 2.0)
-		shoulder = hip + Vector2(4.0 * f, -6.5)
+		hip += Vector2(0.0, 3.0)
+		shoulder = hip + Vector2(6.0 * f, -10.0)
 	elif player.body_state == Player.Body.ROLL:
 		# Tucked into a ball, tumbling forward: the spine spins once over the roll.
 		var spin := player.get_body_state_progress() * TAU * f
-		var center := Vector2(0.0, -6.0)
-		hip = center + Vector2(0.0, 3.0).rotated(spin)
-		shoulder = center + Vector2(0.0, -4.0).rotated(spin)
+		var center := Vector2(0.0, -9.0)
+		hip = center + Vector2(0.0, 4.5).rotated(spin)
+		shoulder = center + Vector2(0.0, -6.0).rotated(spin)
 
 	var lying := _lying_amount()
 	if lying > 0.0:
-		var lie_hip := Vector2(-3.0 * f, -3.0)
-		var lie_shoulder := Vector2(5.0 * f, -2.0)
+		var lie_hip := Vector2(-4.5 * f, -4.5)
+		var lie_shoulder := Vector2(7.5 * f, -3.0)
 		hip = hip.lerp(lie_hip, lying)
 		shoulder = shoulder.lerp(lie_shoulder, lying)
 	return [hip, shoulder]
@@ -179,27 +179,27 @@ func _update_feet(delta: float) -> void:
 		var target: Vector2
 		if lying > 0.5:
 			# Face down: legs trailing behind, one sticking up.
-			target = Vector2(-9.0 * f, 2.0) if i == 0 else Vector2(-7.0 * f, -2.0)
+			target = Vector2(-13.5 * f, 3.0) if i == 0 else Vector2(-10.5 * f, -3.0)
 		elif player.body_state == Player.Body.ROLL:
 			# Knees pulled in tight against the chest.
 			var spine_dir := (_pose()[1] - _pose()[0]).normalized()
-			target = spine_dir * 4.0 + spine_dir.orthogonal() * (2.0 + i) * f
+			target = spine_dir * 6.0 + spine_dir.orthogonal() * (3.0 + 1.5 * i) * f
 		elif player.body_state == Player.Body.STUMBLE:
 			# Feet wide, knees bent, trying to catch your balance.
-			target = Vector2((i * 2 - 1) * 4.0 * f, LEG_LENGTH - 3.0)
+			target = Vector2((i * 2 - 1) * 6.0 * f, LEG_LENGTH - 4.5)
 		elif player.is_on_floor():
 			if speed_x > 10.0:
 				# Run cycle: each foot traces a flat ellipse, the two half a cycle apart.
 				var phase := _run_phase + PI * i
-				target = Vector2(sin(phase) * stride * 0.3 * f, LEG_LENGTH - 1.0 - maxf(0.0, cos(phase)) * step_height)
+				target = Vector2(sin(phase) * stride * 0.3 * f, LEG_LENGTH - 1.5 - maxf(0.0, cos(phase)) * step_height)
 			else:
-				target = Vector2((i * 2 - 1) * 2.0 * f, LEG_LENGTH - 1.0)
+				target = Vector2((i * 2 - 1) * 3.0 * f, LEG_LENGTH - 1.5)
 		elif player.velocity.y < 0.0:
 			# Rising: legs tucked up.
-			target = Vector2((2.0 + i * 2.0) * f, 7.0 - i)
+			target = Vector2((3.0 + i * 3.0) * f, 10.5 - 1.5 * i)
 		else:
 			# Falling: legs reach down for the floor, slightly apart.
-			target = Vector2((i * 2 - 1) * 3.0 * f, LEG_LENGTH - 2.0)
+			target = Vector2((i * 2 - 1) * 4.5 * f, LEG_LENGTH - 3.0)
 		_feet[i] = _feet[i].lerp(target, 1.0 - exp(-foot_follow_speed * delta))
 
 
@@ -234,15 +234,15 @@ func _draw() -> void:
 	_draw_leg(hip, _foot_target(back_leg), leg_back, COLOR_LEG_BACK, f)
 
 	# Torso + head.
-	_line(hip, shoulder, COLOR_BODY, 4.0)
-	var head_center := shoulder + spine * 3.5
-	_box(Rect2(head_center - Vector2(2.5, 2.5), Vector2(5.0, 5.0)), COLOR_HEAD)
+	_line(hip, shoulder, COLOR_BODY, 6.0)
+	var head_center := shoulder + spine * 5.0
+	_box(Rect2(head_center - Vector2(4.0, 4.0), Vector2(8.0, 8.0)), COLOR_HEAD)
 
 
 	# Hands tied behind the back: a short arm stub and a red rope knot at the lower back.
-	var knot := hip.lerp(shoulder, 0.25) + back * 3.0
-	draw_line(shoulder + back * 1.0, knot, COLOR_LEG_BACK, 1.0)
-	draw_rect(Rect2(knot - Vector2(1.0, 1.0), Vector2(2.0, 2.0)), COLOR_ROPE)
+	var knot := hip.lerp(shoulder, 0.25) + back * 4.5
+	draw_line(shoulder + back * 1.5, knot, COLOR_LEG_BACK, 2.0)
+	draw_rect(Rect2(knot - Vector2(1.5, 1.5), Vector2(3.0, 3.0)), COLOR_ROPE)
 
 	var front := player.kick_leg
 	var front_foot := _foot_target(front)
@@ -252,9 +252,9 @@ func _draw() -> void:
 	# Action games often have hitboxes larger than the drawn limb. The smear makes up the difference.
 	if player.legs_state == Player.Legs.ACTIVE and player.kick_result != Player.KickKind.FLOOR:
 		var reach_end := hip + player.kick_aim * (player.tuning.kick_reach + player.surface_cast.shape.get_rect().size.x * 0.5)
-		draw_line(hip + front_foot, reach_end, COLOR_SMEAR, 2.0)
+		draw_line(hip + front_foot, reach_end, COLOR_SMEAR, 3.0)
 
-	_draw_pips(head_center + Vector2(0.0, -7.0))
+	_draw_pips(head_center + Vector2(0.0, -10.0))
 
 
 ## Where a foot should be (relative to the hip). The kicking leg follows the kick, the other is idle.
@@ -289,9 +289,9 @@ func _draw_leg(hip: Vector2, foot_rel: Vector2, color: Color, foot_color: Color,
 	var a := acos(clampf(cos_a, -1.0, 1.0))
 	var knee := hip + dir.rotated(-a * f) * THIGH
 	var foot := hip + dir * dist
-	_line(hip, knee, color, 2.0)
-	_line(knee, foot, color, 2.0)
-	_box(Rect2(foot - Vector2(1.0, 1.0), Vector2(2.0 + absf(f), 2.0)), foot_color)
+	_line(hip, knee, color, 3.0)
+	_line(knee, foot, color, 3.0)
+	_box(Rect2(foot - Vector2(1.5, 1.5), Vector2(4.0, 3.0)), foot_color)
 
 
 ## One small square per footing charge, centred above the head.

@@ -15,116 +15,116 @@
 [node name="Geometry" type="Node2D" parent="." unique_id=1287397103]
 
 [node name="Floor" type="StaticBody2D" parent="Geometry" unique_id=1064048557]
-position = Vector2(-264, 256)
+position = Vector2(-396, 384)
 script = ExtResource("1_s7v03")
-size = Vector2(760, 16)
+size = Vector2(1140, 24)
 metadata/_custom_type_script = "uid://dwdhnsk6osg17"
 
 [node name="Floor5" type="StaticBody2D" parent="Geometry" unique_id=892889295]
-position = Vector2(-264, 0)
+position = Vector2(-396, 0)
 script = ExtResource("1_s7v03")
-size = Vector2(760, 16)
+size = Vector2(1140, 24)
 metadata/_custom_type_script = "uid://dwdhnsk6osg17"
 
 [node name="Floor2" type="StaticBody2D" parent="Geometry" unique_id=320802793]
-position = Vector2(-264, 192)
+position = Vector2(-396, 288)
 script = ExtResource("1_s7v03")
-size = Vector2(696, 16)
+size = Vector2(1044, 24)
 metadata/_custom_type_script = "uid://dwdhnsk6osg17"
 
 [node name="Floor3" type="StaticBody2D" parent="Geometry" unique_id=218192714]
-position = Vector2(-200, 128)
+position = Vector2(-300, 192)
 script = ExtResource("1_s7v03")
-size = Vector2(696, 16)
+size = Vector2(1044, 24)
 metadata/_custom_type_script = "uid://dwdhnsk6osg17"
 
 [node name="Floor4" type="StaticBody2D" parent="Geometry" unique_id=94517746]
-position = Vector2(-264, 64)
+position = Vector2(-396, 96)
 script = ExtResource("1_s7v03")
-size = Vector2(696, 16)
+size = Vector2(1044, 24)
 metadata/_custom_type_script = "uid://dwdhnsk6osg17"
 
 [node name="Wall_R" type="StaticBody2D" parent="Geometry" unique_id=1083762885]
-position = Vector2(496, 0)
+position = Vector2(744, 0)
 script = ExtResource("1_s7v03")
-size = Vector2(16, 272)
+size = Vector2(24, 408)
 metadata/_custom_type_script = "uid://dwdhnsk6osg17"
 
 [node name="Wall_L" type="StaticBody2D" parent="Geometry" unique_id=425358095]
-position = Vector2(-280, 0)
+position = Vector2(-420, 0)
 script = ExtResource("1_s7v03")
-size = Vector2(16, 272)
+size = Vector2(24, 408)
 metadata/_custom_type_script = "uid://dwdhnsk6osg17"
 
 [node name="Player" parent="." unique_id=1667360342 instance=ExtResource("2_v84g5")]
-position = Vector2(104, 240)
+position = Vector2(156, 360)
 
 [node name="Enemies" type="Node2D" parent="." unique_id=385335013]
 
 [node name="Grunt" parent="Enemies" unique_id=1286693510 instance=ExtResource("3_s7v03")]
-position = Vector2(-232, 56)
+position = Vector2(-348, 84)
 
 [node name="Grunt2" parent="Enemies" unique_id=1623839076 instance=ExtResource("3_s7v03")]
-position = Vector2(-104, 56)
+position = Vector2(-156, 84)
 
 [node name="Grunt3" parent="Enemies" unique_id=1157445699 instance=ExtResource("3_s7v03")]
-position = Vector2(32, 56)
+position = Vector2(48, 84)
 
 [node name="Grunt4" parent="Enemies" unique_id=954009417 instance=ExtResource("3_s7v03")]
-position = Vector2(160, 56)
+position = Vector2(240, 84)
 
 [node name="Grunt5" parent="Enemies" unique_id=1706879112 instance=ExtResource("3_s7v03")]
-position = Vector2(288, 56)
+position = Vector2(432, 84)
 
 [node name="Grunt6" parent="Enemies" unique_id=1489989551 instance=ExtResource("3_s7v03")]
-position = Vector2(88, 120)
+position = Vector2(132, 180)
 
 [node name="Grunt7" parent="Enemies" unique_id=258290777 instance=ExtResource("3_s7v03")]
-position = Vector2(88, 184)
+position = Vector2(132, 276)
 
 [node name="Grunt9" parent="Enemies" unique_id=1844651179 instance=ExtResource("3_s7v03")]
-position = Vector2(448, 248)
+position = Vector2(672, 372)
 
 [node name="ShieldGrunt" parent="Enemies" unique_id=233140947 instance=ExtResource("4_1wk2s")]
-position = Vector2(-192, 248)
+position = Vector2(-288, 372)
 
 [node name="ShieldGrunt2" parent="Enemies" unique_id=1082633942 instance=ExtResource("4_1wk2s")]
-position = Vector2(-72, 184)
+position = Vector2(-108, 276)
 
 [node name="Soldier" parent="Enemies" unique_id=1652554619 instance=ExtResource("5_a8cv7")]
-position = Vector2(-64, 248)
+position = Vector2(-96, 372)
 
 [node name="Props" type="Node2D" parent="." unique_id=1069785488]
 
 [node name="Crate" parent="Props" unique_id=279118050 instance=ExtResource("4_v84g5")]
-position = Vector2(-256, 192)
+position = Vector2(-384, 288)
 
 [node name="Crate2" parent="Props" unique_id=1200715302 instance=ExtResource("4_v84g5")]
-position = Vector2(-240, 192)
+position = Vector2(-360, 288)
 
 [node name="Crate3" parent="Props" unique_id=1752732043 instance=ExtResource("4_v84g5")]
-position = Vector2(-224, 192)
+position = Vector2(-336, 288)
 
 [node name="Crate4" parent="Props" unique_id=893931693 instance=ExtResource("4_v84g5")]
-position = Vector2(-248, 176)
+position = Vector2(-372, 264)
 
 [node name="Crate5" parent="Props" unique_id=767805192 instance=ExtResource("4_v84g5")]
-position = Vector2(-232, 176)
+position = Vector2(-348, 264)
 
 [node name="Crate6" parent="Props" unique_id=1357827135 instance=ExtResource("4_v84g5")]
-position = Vector2(-240, 160)
+position = Vector2(-360, 240)
 
 [node name="Crate7" parent="Props" unique_id=1282806821 instance=ExtResource("4_v84g5")]
-position = Vector2(-160, 64)
+position = Vector2(-240, 96)
 
 [node name="Crate8" parent="Props" unique_id=1919492935 instance=ExtResource("4_v84g5")]
-position = Vector2(-128, 256)
+position = Vector2(-192, 384)
 
 [node name="Barrel" parent="Props" unique_id=1012392528 instance=ExtResource("6_gsrqe")]
-position = Vector2(192, 184)
+position = Vector2(288, 276)
 
 [node name="Barrel2" parent="Props" unique_id=2008161906 instance=ExtResource("6_gsrqe")]
-position = Vector2(272, 248)
+position = Vector2(408, 372)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=158436201]
 script = ExtResource("4_gsrqe")

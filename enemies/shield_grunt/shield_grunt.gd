@@ -24,31 +24,31 @@ extends Enemy
 enum State { IDLE, GUARD, PUNISH, WINDUP, ATTACK, RECOVER, PUSH, STUNNED }
 
 @export_group("Senses")
-@export var sight_range: float = 160.0
-@export var sight_height: float = 40.0
+@export var sight_range: float = 240.0
+@export var sight_height: float = 60.0
 ## Back to IDLE after not seeing you for this long (s).
 @export var lose_interest_time: float = 2.5
 
 @export_group("Guard")
 ## Distance it tries to keep from you while guarding (px).
-@export var guard_distance: float = 34.0
-@export var shuffle_speed: float = 22.0
+@export var guard_distance: float = 51.0
+@export var shuffle_speed: float = 33.0
 ## How long you must be behind it before it turns around (s). The key to beating it.
 @export var turn_delay: float = 0.55
 ## Attacks on its own if you stay within attack range this long without attacking (s).
 @export var patience: float = 1.6
 
 @export_group("Punish")
-@export var chase_speed: float = 85.0
+@export var chase_speed: float = 127.5
 ## Gives up on the punish and goes back to guarding after this long (s).
 @export var punish_timeout: float = 2.5
 
 @export_group("Attack")
-@export var attack_range: float = 26.0
+@export var attack_range: float = 39.0
 ## The opening: shield down, front vulnerable.
 @export var windup_time: float = 0.5
 @export var attack_time: float = 0.2
-@export var lunge_speed: float = 200.0
+@export var lunge_speed: float = 300.0
 @export var recover_time: float = 0.6
 
 @export_group("Push")
@@ -104,7 +104,7 @@ func _blocks_hit(hit: HitInfo) -> bool:
 
 func _on_blocked(_hit: HitInfo) -> void:
 	shield_flash = 1.0
-	velocity.x = -facing * 40.0  # the impact pushes it back a little
+	velocity.x = -facing * 60.0  # the impact pushes it back a little
 	if state != State.ATTACK:
 		_enter(State.PUNISH)
 
@@ -128,7 +128,7 @@ func _think(delta: float) -> void:
 
 	match state:
 		State.IDLE:
-			velocity.x = move_toward(velocity.x, 0.0, 400.0 * delta)
+			velocity.x = move_toward(velocity.x, 0.0, 600.0 * delta)
 			if sees:
 				_enter(State.GUARD)
 
@@ -145,7 +145,7 @@ func _think(delta: float) -> void:
 			_face(p)
 			# Wait for you to come down: any state but "in the air" (landed, faceplanted, rolling).
 			if p.body_state == Player.Body.AIRBORNE:
-				velocity.x = move_toward(velocity.x, 0.0, 400.0 * delta)
+				velocity.x = move_toward(velocity.x, 0.0, 600.0 * delta)
 				return
 			var dx := absf(p.global_position.x - global_position.x)
 			if dx <= attack_range:
@@ -159,19 +159,19 @@ func _think(delta: float) -> void:
 				_enter(State.ATTACK)
 
 		State.ATTACK:
-			velocity.x = move_toward(velocity.x, 0.0, 600.0 * delta)
-			if not has_floor_ahead(4.0):
+			velocity.x = move_toward(velocity.x, 0.0, 900.0 * delta)
+			if not has_floor_ahead(6.0):
 				velocity.x = 0.0
 			if state_time >= attack_time:
 				_enter(State.RECOVER)
 
 		State.RECOVER:
-			velocity.x = move_toward(velocity.x, 0.0, 800.0 * delta)
+			velocity.x = move_toward(velocity.x, 0.0, 1200.0 * delta)
 			if state_time >= recover_time:
 				_enter(State.GUARD)
 		
 		State.PUSH:
-			velocity.x = move_toward(velocity.x, 0.0, 800.0 * delta)
+			velocity.x = move_toward(velocity.x, 0.0, 1200.0 * delta)
 			if state_time >= push_time:
 				_enter(_state_after_push)
 
@@ -203,7 +203,7 @@ func _guard(p: Player, delta: float) -> void:
 	var desired := 1 if dx > 0.0 else -1
 
 	# Slow to turn around: you have to stay behind it for turn_delay.
-	if desired != facing and absf(dx) > 2.0:
+	if desired != facing and absf(dx) > 3.0:
 		_turn_timer += delta
 		velocity.x = 0.0
 		if _turn_timer >= turn_delay:
@@ -214,13 +214,13 @@ func _guard(p: Player, delta: float) -> void:
 
 	# Keep about guard_distance away: step in if you're far, hold if you're close.
 	var dist := absf(dx)
-	if dist > guard_distance + 6.0 and has_floor_ahead():
+	if dist > guard_distance + 9.0 and has_floor_ahead():
 		velocity.x = facing * shuffle_speed
 	else:
-		velocity.x = move_toward(velocity.x, 0.0, 400.0 * delta)
+		velocity.x = move_toward(velocity.x, 0.0, 600.0 * delta)
 
 	# Don't let the player stand in its face forever.
-	if dist <= attack_range and absf(p.global_position.y - global_position.y) < 24.0:
+	if dist <= attack_range and absf(p.global_position.y - global_position.y) < 36.0:
 		_in_range_time += delta
 		if _in_range_time >= patience:
 			_enter(State.WINDUP)
@@ -229,7 +229,7 @@ func _guard(p: Player, delta: float) -> void:
 
 
 func _face(p: Player) -> void:
-	if p and absf(p.global_position.x - global_position.x) > 2.0:
+	if p and absf(p.global_position.x - global_position.x) > 3.0:
 		facing = 1 if p.global_position.x > global_position.x else -1
 
 
@@ -244,60 +244,60 @@ func _draw() -> void:
 	var body := COLOR_BODY.lerp(Color.WHITE, hit_flash)
 
 	if dead:
-		draw_body_rect(Rect2(-5, -20, 10, 14), COLOR_DARK)
-		draw_body_rect(Rect2(-3, -26, 6, 6), COLOR_DARK.lightened(0.2))
+		draw_body_rect(Rect2(-7, -30, 14, 21), COLOR_DARK)
+		draw_body_rect(Rect2(-5, -39, 10, 9), COLOR_DARK.lightened(0.2))
 		return
 
 	var lean := 0.0
 	if state == State.WINDUP:
-		lean = -2.0 * f
+		lean = -3.0 * f
 		if int(state_time * 16.0) % 2 == 0:
 			body = body.lerp(COLOR_WARN, 0.7)
 	elif state == State.ATTACK:
-		lean = 3.0 * f
+		lean = 4.0 * f
 	elif state == State.PUSH:
-		lean = (2.0 if state_time < push_time * 0.5 else 1.0) * f
+		lean = (3.0 if state_time < push_time * 0.5 else 1.0) * f
 	elif state == State.STUNNED:
-		lean = sin(Time.get_ticks_msec() * 0.012) * 1.5
+		lean = sin(Time.get_ticks_msec() * 0.012) * 2.0
 
 	# Legs, body, head.
-	var step := sin(Time.get_ticks_msec() * 0.02) * 2.0 if absf(velocity.x) > 5.0 else 0.0
-	draw_line(Vector2(-2, -8), Vector2(-2 + step, 0), COLOR_DARK, 2.0)
-	draw_line(Vector2(2, -8), Vector2(2 - step, 0), COLOR_DARK, 2.0)
-	draw_rect(Rect2(-5 + lean, -20, 10, 13), body)
-	draw_rect(Rect2(-3 + lean * 1.3, -26, 6, 6), COLOR_HEAD.lerp(Color.WHITE, hit_flash))
+	var step := sin(Time.get_ticks_msec() * 0.02) * 3.0 if absf(velocity.x) > 7.5 else 0.0
+	draw_line(Vector2(-3, -12), Vector2(-3 + step, 0), COLOR_DARK, 3.0)
+	draw_line(Vector2(3, -12), Vector2(3 - step, 0), COLOR_DARK, 3.0)
+	draw_rect(Rect2(-7 + lean, -30, 14, 20), body)
+	draw_rect(Rect2(-5 + lean * 1.3, -39, 10, 9), COLOR_HEAD.lerp(Color.WHITE, hit_flash))
 	# Helmet visor line, facing forward.
-	draw_rect(Rect2(lean * 1.3 + (1.0 if f > 0 else -3.0), -24, 2, 1), COLOR_DARK)
+	draw_rect(Rect2(lean * 1.3 + (1.0 if f > 0 else -4.0), -36, 3, 2), COLOR_DARK)
 
 	# The shield: raised in front, or lowered and swung back during the windup.
 	var shield_color := COLOR_SHIELD.lerp(Color.WHITE, shield_flash)
 	var shield_rect: Rect2
 	match state:
 		State.WINDUP:
-			shield_rect = Rect2(-9.0 * f - 1.5 + lean, -14, 3, 12)  # pulled back and down: front open
+			shield_rect = Rect2(-14.0 * f - 2.0 + lean, -21, 4, 18)  # pulled back and down: front open
 		State.ATTACK:
-			shield_rect = Rect2(9.0 * f - 1.5 + lean, -21, 3, 16)   # bashing fowardr
+			shield_rect = Rect2(14.0 * f - 2.0 + lean, -32, 4, 24)   # bashing fowardr
 		State.PUSH:
-			var thrust := 3.0 if state_time < push_time * 0.5 else 1.0
-			shield_rect = Rect2((7.0 + thrust) * f - 1.5 + lean, -22, 3, 17)
+			var thrust := 4.0 if state_time < push_time * 0.5 else 1.5
+			shield_rect = Rect2((10.0 + thrust) * f - 2.0 + lean, -33, 4, 26)
 		State.STUNNED:
-			shield_rect = Rect2(4.0 * f - 1.5 + lean, -11, 3, 11)  # hanging low: guard down
+			shield_rect = Rect2(6.0 * f - 2.0 + lean, -17, 4, 17)  # hanging low: guard down
 		_:
-			shield_rect = Rect2(7.0 * f - 1.5 + lean, -22, 3, 17)
+			shield_rect = Rect2(10.0 * f - 2.0 + lean, -33, 4, 26)
 	draw_rect(shield_rect, shield_color)
 	var edge_x := shield_rect.position.x + (shield_rect.size.x - 1.0 if f > 0 else 0.0)
 	draw_rect(Rect2(edge_x, shield_rect.position.y, 1, shield_rect.size.y), COLOR_SHIELD_EDGE.lerp(Color.WHITE, shield_flash))
 
 	# Turning around: a small "?" tells you its back is about to close.
 	if state == State.GUARD and _turn_timer > 0.0:
-		var top := Vector2(lean, -34)
-		draw_rect(Rect2(top.x - 1, top.y, 3, 1), COLOR_SHIELD_EDGE)
-		draw_rect(Rect2(top.x + 1, top.y + 1, 1, 2), COLOR_SHIELD_EDGE)
-		draw_rect(Rect2(top.x, top.y + 5, 1, 1), COLOR_SHIELD_EDGE)
+		var top := Vector2(lean, -51)
+		draw_rect(Rect2(top.x - 2, top.y, 5, 2), COLOR_SHIELD_EDGE)
+		draw_rect(Rect2(top.x + 1, top.y + 2, 2, 3), COLOR_SHIELD_EDGE)
+		draw_rect(Rect2(top.x, top.y + 7, 2, 2), COLOR_SHIELD_EDGE)
 	if state == State.STUNNED:
-		draw_stun_stars(Vector2(lean * 1.3, -28))
+		draw_stun_stars(Vector2(lean * 1.3, -42))
 	# "!" during the windup: the opening.
 	if state == State.WINDUP:
-		var top := Vector2(lean, -34)
-		draw_rect(Rect2(top.x - 1, top.y, 2, 4), COLOR_WARN)
-		draw_rect(Rect2(top.x - 1, top.y + 5, 2, 2), COLOR_WARN)
+		var top := Vector2(lean, -51)
+		draw_rect(Rect2(top.x - 1, top.y, 3, 6), COLOR_WARN)
+		draw_rect(Rect2(top.x - 1, top.y + 8, 3, 3), COLOR_WARN)
